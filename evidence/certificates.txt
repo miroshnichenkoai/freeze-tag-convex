@@ -1,0 +1,8 @@
+10 robots: 201 alternatives with 3091 options; 855 linear contradictions, 2128 derived clauses, 7442 steps, accepted
+11 robots: 243 alternatives with 4291 options; 1198 linear contradictions, 2547 derived clauses, 9645 steps, accepted
+12 robots: 289 alternatives with 5809 options; 1781 linear contradictions, 3727 derived clauses, 13798 steps, accepted
+13 robots: 352 alternatives with 7710 options; 1026 linear contradictions, 3861 derived clauses, 13278 steps, accepted
+14 robots: 410 alternatives with 10111 options; 1123 linear contradictions, 7152 derived clauses, 19572 steps, accepted
+15 robots: 466 alternatives with 12826 options; 725 linear contradictions, 29919 derived clauses, 40333 steps, accepted
+16 robots: 529 alternatives with 16177 options; 523 linear contradictions, 15240 derived clauses, 22174 steps, accepted
+all 126242 steps accepted

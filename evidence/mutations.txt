@@ -1,0 +1,8 @@
+10 robots: conflict 115 of 115, useRow 603 of 603, derive 278 of 278 damaged steps rejected
+11 robots: conflict 125 of 125, useRow 593 of 593, derive 279 of 279 damaged steps rejected
+12 robots: conflict 122 of 122, useRow 604 of 604, derive 271 of 271 damaged steps rejected
+13 robots: conflict 86 of 86, useRow 621 of 621, derive 286 of 286 damaged steps rejected
+14 robots: conflict 41 of 41, useRow 590 of 590, derive 367 of 367 damaged steps rejected
+15 robots: conflict 14 of 14, useRow 232 of 232, derive 753 of 753 damaged steps rejected
+16 robots: conflict 25 of 25, useRow 286 of 286, derive 687 of 687 damaged steps rejected
+total 6978 of 6978
