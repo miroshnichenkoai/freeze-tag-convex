@@ -10,7 +10,7 @@ One robot is awake and the others are asleep. The awake robot drives to a sleepi
 
 Let the first robot stand at the centre of a disk of radius 1, let the others sleep anywhere in the disk, and let every robot drive at speed 1. Four robots at the corners of a square need time 1 + 2√2, about 3.83. In 2024 [Bonichon, Casteigts, Gavoille and Hanusse](https://arxiv.org/abs/2402.03258) conjectured that no number of robots needs more. They expect the same for every way of measuring distance, with 2√2 replaced by a number Λ that depends on it.
 
-**We prove this for robots in convex position.** Stretch a rubber band around the sleeping robots: they are in convex position if every one of them touches the band. The theorem holds for any number of robots and any norm (a way of measuring distance, Section 2). As far as we know, it was proved before only for ordinary distance and for city-block distance. For other norms the known results cover up to 4 robots and 900 or more, but not the sizes in between.
+**We prove this for robots in convex position.** Stretch a rubber band around the sleeping robots: they are in convex position if every one of them touches the band. The theorem holds for any number of robots and any norm (a way of measuring distance, Section 2). As far as we know, it was proved before only for ordinary distance and for city-block distance. For other norms the papers we know cover up to 4 robots and 900 or more (in some norms already fewer).
 
 **A computer checked the whole proof.** It is written in Lean 4, where a small program verifies every step. A separate Python program repeats the largest calculation.
 
@@ -22,7 +22,7 @@ Robots inside the band are not covered, so the full conjecture stays open.
 
 *Figure 1. The black dot is the first robot. The number beside a robot is the time it wakes up, and each colour is one driver. Our program found the plan for sixteen robots; a faster one may exist.*
 
-**Four robots.** The first robot reaches a corner at time 1.00. Now two robots can drive and three are asleep. Two drivers cannot wake three robots with one trip each, so one of them starts a chain of two more trips. Every trip between corners is at least 1.41 long, the side of the square. So the last robot wakes at 1 + 1.41 + 1.41 = 3.83 or later, whatever the plan.
+**Four robots.** The first robot reaches a corner at time 1.00. Now two robots can drive and three are asleep. Two drivers cannot wake three robots with one trip each, so one of them starts a chain of two more trips. Every trip between corners is at least √2 ≈ 1.414 long, the side of the square. So the last robot wakes at 1 + 2√2 ≈ 3.83 or later, whatever the plan.
 
 **Sixteen robots.** More robots look like more work, but every robot that wakes up becomes a helper. At time 1.41 six robots are already driving. Four of them cross the disk and wake robots on the far side. Everyone is awake at 2.63.
 
@@ -54,7 +54,7 @@ Where it is known that the deadline 1 + Λ is enough:
 |**Convex position**|**Any norm**|**Any number**|**this work**|
 |Anywhere in the disk|Any norm|Any number|open|
 
-\* The authors state this for up to 4 robots. We computed the number 900 from their Proposition 15 and the bound Λ ≥ 2√2.
+\* The authors state this for up to 4 robots. We computed the number 900 from their Proposition 15, their bound of 4 on half the length of the circle, and Λ ≥ 2√2 (Gao and Lau, reference 5). For some norms the same calculation gives a smaller number.
 
 ## 3. Why it works
 
@@ -106,7 +106,7 @@ A search program proposed the steps. It does not have to be trusted, because eac
 |Can a second program confirm it?|`leanchecker` replays the compiled proof; `lake comparator` checks it with a second kernel, nanoda|Waits for the build|
 |Are the certificates right?|`check/certificates.py`|All 126,242 steps accepted|
 |Would that program notice an error?|One change in each of 6,978 randomly chosen steps|All 6,978 rejected|
-|Does the theorem agree with examples?|`check/schedules.py`, random norms and placements of 1 to 24, 30, 40, 50 and 60 robots, exact fractions|A plan in time for all 42,000 placements|
+|Does the theorem agree with examples?|`check/schedules.py`, random norms with Λ from 2.8285 to 4 and placements of 1 to 24, 30, 40, 50 and 60 robots, exact fractions|A plan in time for all 42,000 placements|
 |Is the deadline really needed?|Best plan for the four robots of Figure 2, all plans tried|Exactly 1 + Λ in all 1,500 random norms|
 |Does the Lean statement say what we claim?|One GPT 6.3 session translated it back to English without seeing this text, a second one compared it with the conjecture in Bonichon et al. 2024, restricted to convex position|No difference found|
 

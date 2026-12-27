@@ -3,4 +3,4 @@ distance from the start 1.4785
 distance from the start 2.0000
 distance from the start 2.0000
 distance from the start 2.0000
-five robots on a half circle: best time 2.9125, L 2.8447
+five robots on a half circle: best time 2.9125, Lambda 2.8447

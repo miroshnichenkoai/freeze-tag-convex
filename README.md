@@ -9,9 +9,10 @@ robots can be awake by time 1 + Λ, and no smaller deadline works for every plac
 largest parallelogram inside the disk: 2√2 for ordinary distance, 4 for city-block distance. Four robots already need
 the full time.
 
-This settles the convex case of a [2024 conjecture](https://arxiv.org/abs/2402.03258) (Conjecture 6 there). As far as we
-know, that case was proved before only for ordinary and city-block distance; for other norms the known results cover up
-to 4 robots and 900 or more. Robots inside the band are not covered, so the conjecture itself stays open.
+This settles the convex case of a [2024 conjecture](https://arxiv.org/abs/2402.03258) (Conjecture 6 there). As far as
+we know, that case was proved before only for ordinary and city-block distance; for other norms the known results
+cover up to 4 robots and every number from 900 on (for some norms from a smaller number on), and our own earlier work
+up to 9. Robots inside the band are not covered, so the conjecture itself stays open.
 
 **Read the article: [PDF](paper/article.pdf) or [text](paper/article.md).** It starts with an example and ends with the
 full proof.

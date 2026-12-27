@@ -14,12 +14,12 @@ def on_circle(x: int, y: int) -> Point:
 
 def main() -> None:
     points = [on_circle(*direction) for direction in (START, *ROBOTS)]
-    spare = spread(NORM, *widest_pair(NORM))
+    widest = spread(NORM, *widest_pair(NORM))
     best = optimum(NORM, points, points[0], frozenset(range(1, len(points))), 1)
     for robot in points[1:]:
         print(f"distance from the start {float(distance(NORM, robot, points[0])):.4f}")
-    print(f"five robots on a half circle: best time {float(best):.4f}, L {float(spare):.4f}")
-    if best <= spare:
+    print(f"five robots on a half circle: best time {float(best):.4f}, Lambda {float(widest):.4f}")
+    if best <= widest:
         raise ValueError("the half circle is cleared in time")
 
 

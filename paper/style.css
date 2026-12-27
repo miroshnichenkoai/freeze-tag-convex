@@ -13,5 +13,5 @@ pre { background: #f4f6f7; padding: 7pt 9pt; break-inside: avoid; }
 pre code { font: 8pt/1.45 Menlo, monospace; white-space: pre-wrap; }
 a { color: #1a5fb4; }
 h1 + p, h1 + p + p { margin: 0 0 1pt; }
-img[alt="Figure 1"] { max-width: 80%; }
+img[alt="Figure 1"] { max-width: 76%; }
 p:has(+ table), p:has(+ pre), p:has(+ div.sourceCode), h2, h3 { break-after: avoid; }

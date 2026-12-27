@@ -2,7 +2,7 @@ import sys
 from concurrent.futures import ProcessPoolExecutor
 from fractions import Fraction
 from itertools import combinations_with_replacement
-from math import atan2
+from math import atan2, cos, pi, sin
 from random import Random
 from typing import NamedTuple
 
@@ -43,6 +43,8 @@ class Outcome(NamedTuple):
     placements: int
     unsolved: int
     smallest_spare: Fraction
+    smallest_lambda: Fraction
+    largest_lambda: Fraction
 
 
 def size(norm: Norm, x: Fraction, y: Fraction) -> Fraction:
@@ -170,12 +172,28 @@ def schedule(norm: Norm, points: list[Point], deadline: Fraction) -> Tree | None
     return None
 
 
-def random_norm(random: Random) -> Norm:
+def uneven_norm(random: Random) -> Norm:
     count = random.randint(2, 7)
     while True:
         sides = tuple((random.randint(-9, 9), random.randint(-9, 9)) for _ in range(count))
         if any(a * d - b * c for a, b in sides for c, d in sides):
             return Norm(sides)
+
+
+def round_norm(random: Random) -> Norm:
+    count = random.randint(4, 8)
+    unevenness = random.choice((0.0, 0.02, 0.1))
+    turn = random.uniform(0, pi)
+    sides: list[tuple[int, int]] = []
+    for k in range(count):
+        angle = turn + pi * (k + random.uniform(-unevenness, unevenness)) / count
+        scale = 1000 * (1 + random.uniform(-unevenness, unevenness))
+        sides.append((round(scale * cos(angle)), round(scale * sin(angle))))
+    return Norm(tuple(sides))
+
+
+def random_norm(random: Random) -> Norm:
+    return round_norm(random) if random.random() < 0.5 else uneven_norm(random)
 
 
 def on_circle(norm: Norm, random: Random) -> Point:
@@ -201,9 +219,11 @@ def trial(robots: int, placements: int, seed: int) -> Outcome:
     random = Random(f"{seed}/{robots}")
     unsolved = 0
     smallest = Fraction(4)
+    lambdas: list[Fraction] = []
     for _ in range(placements):
         norm = random_norm(random)
-        deadline = 1 + spread(norm, *widest_pair(norm))
+        lambdas.append(spread(norm, *widest_pair(norm)))
+        deadline = 1 + lambdas[-1]
         points = convex_placement(norm, robots, random)
         tree = schedule(norm, points, deadline)
         if tree is None:
@@ -212,7 +232,7 @@ def trial(robots: int, placements: int, seed: int) -> Outcome:
         if sorted(robots_in(tree)) != list(range(robots)):
             raise ValueError(f"the schedule wakes {sorted(robots_in(tree))}, not {robots} robots")
         smallest = min(smallest, deadline - last_wake(norm, points, tree, Point(Fraction(0), Fraction(0))))
-    return Outcome(robots, placements, unsolved, smallest)
+    return Outcome(robots, placements, unsolved, smallest, min(lambdas), max(lambdas))
 
 
 def optimum(norm: Norm, points: list[Point], at: Point, asleep: frozenset[int], awake: int) -> Fraction:
@@ -239,12 +259,13 @@ def four_are_enough(norms: int, seed: int) -> int:
 
 def main(seed: int, placements: int, sizes: list[int]) -> None:
     norms = four_are_enough(placements, seed)
-    print(f"four robots at u, -u, v, -v need exactly 1 + L in {norms} of {norms} random norms")
+    print(f"four robots at u, -u, v, -v need exactly 1 + Lambda in {norms} of {norms} random norms")
     with ProcessPoolExecutor(max_workers=4) as pool:
         outcomes = list(pool.map(trial, sizes, [placements] * len(sizes), [seed] * len(sizes)))
     for o in outcomes:
-        print(f"{o.robots} robots: {o.placements - o.unsolved} of {o.placements} placements woken by 1 + L, "
-              f"smallest spare time {float(o.smallest_spare):.4f}")
+        print(f"{o.robots} robots: {o.placements - o.unsolved} of {o.placements} placements woken by 1 + Lambda, "
+              f"smallest spare time {float(o.smallest_spare):.4f}, "
+              f"Lambda from {float(o.smallest_lambda):.4f} to {float(o.largest_lambda):.4f}")
 
 
 if __name__ == "__main__":
