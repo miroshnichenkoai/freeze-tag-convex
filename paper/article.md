@@ -101,7 +101,7 @@ A search program proposed the steps. It does not have to be trusted, because eac
 
 |Question|Check|Result|
 |---|---|---|
-|Is every step of the proof valid?|Lean 4 builds the proof from a clean copy|Running since 27 December 2026|
+|Is every step of the proof valid?|Lean 4 builds the proof from a clean copy|Not finished yet|
 |Does it assume anything extra?|List of axioms|Waits for the build|
 |Can a second program confirm it?|`leanchecker` replays the compiled proof; `lake comparator` checks it with a second kernel, nanoda|Waits for the build|
 |Are the certificates right?|`check/certificates.py`|All 126,242 steps accepted|

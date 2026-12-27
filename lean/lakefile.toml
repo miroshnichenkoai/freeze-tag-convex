@@ -1,6 +1,7 @@
 name = "freeze-tag-convex"
 version = "0.1.0"
 defaultTargets = ["FreezeTag"]
+allowNonModules = true
 
 [leanOptions]
 pp.unicode.fun = true

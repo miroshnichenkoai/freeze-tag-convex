@@ -66,8 +66,8 @@ The arguments of `schedules.py` are the random seed, the number of placements fo
 
 ## Build the proof
 
-Lean 4.37.0-rc1 and Mathlib v4.37.0-rc1, both pinned. The build from a clean copy is running since 27 December 2026; time
-and memory will be added here.
+Lean 4.37.0-rc1 and Mathlib v4.37.0-rc1, both pinned. The build from a clean copy is not finished yet; time and memory
+will be added here.
 
 ```bash
 cd lean && lake exe cache get && lake build FreezeTag
