@@ -21,7 +21,7 @@ private theorem add_copy (T : WTree V) (p : V) (hp : p ∈ T.points) :
     · refine ⟨.node p (.node p L R) .nil, ?_, ?_⟩
       · simp [WTree.points]
       · intro x
-        simp [WTree.span, max_eq_left ((tree_span_nonnegative L p).trans (le_max_left ..))]
+        simp [WTree.span, max_eq_left ((Disk.tree_span_nonnegative L p).trans (le_max_left ..))]
     · obtain ⟨U, hU, ht⟩ := ihL h
       refine ⟨.node z U R, ?_, by simp [WTree.span, ht]⟩
       change Multiset.cons z ((U.points : Multiset V) + (R.points : Multiset V)) =
@@ -67,6 +67,7 @@ def ConvexDeadline (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] (B : �
 private theorem deadline_attained (hdim : Module.finrank ℝ V = 2) :
     ConvexDeadline V (1 + bigLambda V) := by
   classical
+  have : FiniteDimensional ℝ V := Module.finite_of_finrank_pos (by omega)
   intro n pos hp hf
   let M := (List.ofFn pos : Multiset V)
   have hM : (M.toFinset : Set V) = range pos := by
@@ -83,7 +84,7 @@ private theorem deadline_attained (hdim : Module.finrank ℝ V = 2) :
 
 private theorem deadline_forced (hdim : Module.finrank ℝ V = 2) {B : ℝ}
     (hB : ConvexDeadline V B) : 1 + bigLambda V ≤ B := by
-  haveI : FiniteDimensional ℝ V := Module.finite_of_finrank_pos (by omega)
+  have : FiniteDimensional ℝ V := Module.finite_of_finrank_pos (by omega)
   obtain ⟨pos, _, hu, hleast⟩ := Disk.four_attain hdim
   have inBall : convexHull ℝ (range pos) ⊆ closedBall 0 1 := by
     apply convexHull_min _ (convex_closedBall ..)
