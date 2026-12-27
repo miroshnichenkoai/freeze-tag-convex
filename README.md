@@ -66,12 +66,15 @@ The arguments of `schedules.py` are the random seed, the number of placements fo
 
 ## Build the proof
 
-Lean 4.37.0-rc1 and Mathlib v4.37.0-rc1, both pinned. The build from a clean copy is not finished yet; time and memory
-will be added here.
+Lean 4.37.0-rc1 and Mathlib v4.37.0-rc1, both pinned. The proof builds in about 51 minutes on a laptop with 14
+cores and 30 GB of memory, limited to 8 cores and 27 GB.
 
 ```bash
-cd lean && lake exe cache get && lake build FreezeTag
+cd lean && lake exe cache get && LEAN_NUM_THREADS=8 lake build FreezeTag
 ```
+
+The largest file needs 13 GB. If some files stop with code 137, they ran out of memory: run the build again with
+`LEAN_NUM_THREADS=2`, and it continues from there.
 
 ```bash
 cd lean && lake env lean Axioms.lean
@@ -81,7 +84,9 @@ The second command must list only `propext`, `Classical.choice` and `Quot.sound`
 
 ## Who made this
 
-AI models (Claude and GPT) found and wrote the proof and the programs under the direction of Artem Miroshnichenko. The
-search programs that proposed the certificates are not included; the certificates do not depend on them.
+Artem Miroshnichenko chose the problem, asked for a proof that covers any number of robots and that a machine can check,
+and directed the work. AI models from two companies, Claude and GPT, found and wrote the proof and the programs and
+checked each other's results. The search programs that proposed the certificates are not included; the certificates do
+not depend on them.
 
 MIT license.

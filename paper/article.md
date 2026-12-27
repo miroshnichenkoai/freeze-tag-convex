@@ -101,9 +101,10 @@ A search program proposed the steps. It does not have to be trusted, because eac
 
 |Question|Check|Result|
 |---|---|---|
-|Is every step of the proof valid?|Lean 4 builds the proof from a clean copy|Not finished yet|
-|Does it assume anything extra?|List of axioms|Waits for the build|
-|Can a second program confirm it?|`leanchecker` replays the compiled proof; `lake comparator` checks it with a second kernel, nanoda|Waits for the build|
+|Is every step of the proof valid?|Lean 4 builds the proof|All 1,022 proof files pass|
+|Does it assume anything extra?|List of axioms|Only the three standard axioms of Lean|
+|Do the compiled files hold the same proof?|`leanchecker` checks each file again|All 1,022 accepted|
+|Does a second kernel agree?|`lake comparator` compares the proof with `Challenge.lean` and checks it with nanoda|Running since 28 December 2026|
 |Are the certificates right?|`check/certificates.py`|All 126,242 steps accepted|
 |Would that program notice an error?|One change in each of 6,978 randomly chosen steps|All 6,978 rejected|
 |Does the theorem agree with examples?|`check/schedules.py`, random norms with Λ from 2.8285 to 4 and placements of 1 to 24, 30, 40, 50 and 60 robots, exact fractions|A plan in time for all 42,000 placements|
@@ -122,11 +123,15 @@ A search program proposed the steps. It does not have to be trusted, because eac
 - The robots know all positions in advance, drive at the same speed and meet no obstacles.
 - The programs that searched for the certificates are not in the repository, only the certificates and the two checks.
 - We did not read S. Odak's 2025 thesis, which contains the full proofs for ordinary distance. If you know an earlier proof for other norms, please open an issue.
-- AI models (Claude and GPT) found and wrote the proof and the programs under the direction of Artem Miroshnichenko. No mathematician outside the project has reviewed it.
+- No mathematician outside the project has reviewed the proof.
+
+## 8. Who made this
+
+Artem Miroshnichenko chose the problem, asked for a proof that covers any number of robots and that a machine can check, and directed the work. AI models from two companies, Claude and GPT, found and wrote the proof and the programs and checked each other's results.
 
 ## Appendix. The proof
 
-This part is for mathematicians. Sections 1 to 7 are complete without it.
+This part is for mathematicians. Sections 1 to 8 are complete without it.
 
 Each step names the Lean file that contains it. ‖·‖ is the norm, *K* its unit disk, and the *circle* is the boundary of *K*. A plan is a tree: each robot, once reached, starts at most two further branches. Its time is the length of the longest branch. By the triangle inequality, waiting and detours never help.
 
