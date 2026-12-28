@@ -48,10 +48,10 @@ LEAN_NUM_THREADS=8 lake build FreezeTag Challenge Solution
 lake env lean Axioms.lean
 ```
 
-On a laptop with 14 cores and 30 GB of memory, a build from a fresh clone took 2 hours 50 minutes, limited to 8 cores and
-19 GB. With 5 threads, 10 files stopped with code 137, which means that memory ran out. We ran the command again with 1 thread,
-and it continued from there. An earlier build with 27 GB and up to 8 threads took about 50 minutes in several runs. The largest
-file needs 13 GB. The log is in `evidence/build.txt`.
+If files stop with code 137, memory ran out. Run the build again with fewer threads, and it continues from there. The
+largest file needs 13 GB. On a laptop with 14 cores and 30 GB of memory, limited to 8 cores and 19 GB, a build from a fresh
+clone took 2 hours 50 minutes. It ran out of memory on 10 files with 5 threads and finished with 1 thread. An earlier build
+with 27 GB and up to 8 threads took about 50 minutes in several runs. The log is in `evidence/build.txt`.
 
 The last command should list only `propext`, `Classical.choice` and `Quot.sound`.
 
