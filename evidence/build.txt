@@ -1,0 +1,32 @@
+Fresh clone, commit 1049068, 28 December 2026
+Laptop with 14 cores and 30 GB of memory, limited to 8 cores and 19 GB, because the comparator was running next to it
+
+$ lake exe cache get
+exit 0 in 61 s, Mathlib comes precompiled
+
+$ LEAN_NUM_THREADS=5 lake build FreezeTag Challenge Solution
+exit 1 in 3574 s, 10 files stopped with code 137, out of memory at 19 GB, no other error
+
+$ LEAN_NUM_THREADS=1 lake build FreezeTag Challenge Solution
+exit 0 in 6630 s, continues from the first run
+Build completed successfully (20345 jobs).
+largest process 13.10 GiB, processor time of both runs 24488 s
+
+1,025 files built: all 1,022 of lean/FreezeTag, FreezeTag, Challenge and Solution
+The only sorry is the one in Challenge.lean, which holds the statement without its proof
+
+$ lake env lean Axioms.lean
+exit 0, same output as axioms.txt
+
+
+Earlier build in another folder, 27 December 2026, limited to 8 cores and 27 GB, no other check running
+
+$ LEAN_NUM_THREADS=8 lake build FreezeTag Challenge Solution
+exit 1 in 2682 s, 5 files stopped with code 137, out of memory at 27 GB
+$ LEAN_NUM_THREADS=3 lake build FreezeTag Challenge Solution
+332 s, these 5 files built, exit 1 because ConvexPosition.lean did not compile
+$ LEAN_NUM_THREADS=1 lake build FreezeTag Challenge Solution
+exit 1 in 8 s, the same error
+Two lines of ConvexPosition.lean corrected, this is commit 1049068
+$ lake build FreezeTag Challenge Solution
+exit 0 in 24 s
