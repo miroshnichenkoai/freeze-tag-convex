@@ -117,7 +117,7 @@ Here `V` is a plane with any norm, `bigLambda V` is Λ, and `ConvexDeadline V B`
 |One change in each of 6,978 randomly chosen steps|all 6,978 rejected|
 |`schedules.py`, exact fractions: random norms with Λ from 2.8285 to 4, placements of 1 to 60 robots in convex position|a plan in time for all 42,000 placements|
 |Every plan for the four robots of Figure 2, in 1,500 random norms|the best one takes exactly 1 + Λ|
-|GPT 6.3 translates the Lean statement back to English without seeing this text; a second session compares it with the conjecture in [1]|no difference, apart from convex position|
+|GPT 6.3 Astra, which also wrote part of the proof, translates the Lean statement back to English without seeing this text; a second session compares it with the conjecture in [1]|no difference, apart from convex position|
 
 The output of every check is in `evidence/`.
 
@@ -129,15 +129,15 @@ The output of every check is in `evidence/`.
 
 ## 7. Related work
 
-The problem is from [4]. The conjecture is from [1], which proves it for city-block and maximum distance. In June 2026 authors of [1] still call the general case a conjecture [7].
+The problem is from [4]. The conjecture is from [1], which proves it for city-block and maximum distance. In June 2026 three of its authors still call the general case a conjecture [7].
 
 **Ordinary distance.** The convex case is proved in [2], with full proofs in [3]. Robots are pushed out to the circle in [3] and in [7, Lemma 18], and Step 1 extends this to every norm. For robots anywhere in the disk the best published bound is 4.31 [8], against the conjectured 3.83.
 
-**Other norms.** The authors of [1] state their result for up to 4 robots. We computed the number 900 from their Proposition 15, their bound of 4 on half the perimeter of the unit disk, and Λ ≥ 2√2 [5]. For some norms the same calculation gives a smaller number.
+**Other norms.** The authors of [1] state their result for up to 4 robots. We computed the number 900 from their Proposition 15, their bound of 4 on half the perimeter of the unit disk, and Λ ≥ 2√2 [5]. For some norms the same calculation gives a smaller number. A norm that becomes ordinary, city-block or maximum distance after a linear map, for example one whose disk is an ellipse, was covered before as well.
 
 **Robots inside the band.** For ordinary distance, [9] conjectures that the worst placements lie on the circle. If that is true in every norm, Theorem 1 gives the full conjecture.
 
-**We found no earlier proof for other norms** in OpenAlex, Semantic Scholar and arXiv. We went through the 62 papers in OpenAlex that cite ten key papers of the area. We did not search Google Scholar. If you know one, please open an issue.
+**We found no earlier proof for other norms** in OpenAlex, Semantic Scholar and arXiv. We went through the 62 papers in OpenAlex that cite ten key papers of the area, named in `evidence/README.md`. We did not search Google Scholar. If you know one, please open an issue.
 
 ## 8. Limits
 
@@ -206,6 +206,6 @@ For 14 robots two more plans are late, whatever the starting robot (`Pairs.lean`
 - *Seven pairs.* Split the circle into seven pairs of neighbours, in either of the two ways. Then the gaps inside the pairs add up to more than 2,400 units, or one of them is more than 672, or some pair together with the gap after it is longer than 2,800.
 - *A shortcut.* For some robot, the gap after it is more than 2,100 units, or the next five gaps add up to more than 7,140, or the next four plus the first one again to more than 7,000, or the next six to more than 8,400.
 
-In conditions 1 and 3 the plans fail only above 2,100 and 840 units. We use limits 105 units lower, so the certificates prove slightly more than needed. All conditions are linear inequalities in the positions. The certificates of Section 4 show that they contradict each other for every n from 10 to 16. ∎
+In conditions 1 and 3 the plans fail only above 2,100 and 840 units. We use limits 105 units lower, and in the shortcut 7,000 instead of 7,140, so the certificates prove slightly more than needed. All conditions are linear inequalities in the positions. The certificates of Section 4 show that they contradict each other for every n from 10 to 16. ∎
 
 **No smaller deadline (`DiskSharp.lean`).** Take u, v on the circle with ‖u + v‖ + ‖u - v‖ = Λ and put robots at u, -u, v, -v. The first one wakes at time 1. Two drivers share the other three, so some branch continues with two trips, from a to b to c, between different robots. If a and c are opposite, the trips add up to exactly Λ. Otherwise one of the trips joins opposite robots and has length 2. The other has length ‖u - v‖ or ‖u + v‖, and since the remaining one of these two numbers is at most 2, the sum is again at least Λ. This is the argument of [1, Theorem 3]; we checked it in Lean. ∎

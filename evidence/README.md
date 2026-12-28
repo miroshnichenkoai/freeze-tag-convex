@@ -25,7 +25,9 @@ We searched OpenAlex, Semantic Scholar and arXiv on 28 December 2026 for a proof
 conjecture, in norms other than ordinary, city-block and maximum distance. We found none.
 
 - In OpenAlex we went through the titles of all 62 papers that cite ten key papers of the area. 29 of them mention waking
-  robots or freeze-tag.
+  robots or freeze-tag. The ten are Arkin et al. 2002, 2003 and 2006, Najafi Yazdi et al. 2015, Pedrosa and Silva 2023,
+  Bonichon et al. 2024 (the paper with the conjecture and the one on ordinary distance), Alipour et al. 2024 and 2025, and
+  Bonichon et al. 2026. No paper cites the last one yet, so it is not in `literature.csv`.
 - The conjecture is from 2024. We read the abstracts of the later papers among the 29.
 - We searched the full text of four papers on arXiv for norms and convex position: 2412.19706, 2507.16269, 2509.14357 and
   2606.21985. The last one, from June 2026, still calls the statement for every norm a conjecture.
@@ -37,7 +39,7 @@ We did not search Google Scholar.
 ## Reviews
 
 Claude Fable 5.2 reviewed the repository in several rounds, each by fresh readers that saw only the repository and the source
-papers. In rounds 1, 2 and 5 one reader checked the mathematics and another one read the text for the first time.
+papers. In rounds 1, 2, 5 and 6 one reader checked the mathematics and another one read the text for the first time.
 
 - **Rounds 1 to 4, 27 December.** They found no error in the mathematics. Rounds 3 and 4 corrected a rounded sum, the
   statement of what was known for other norms, and the source of the number 900.
@@ -45,5 +47,7 @@ papers. In rounds 1, 2 and 5 one reader checked the mathematics and another one 
   built them. The build found it on 27 December. Two lines were corrected, and the statement did not change.
 - **Round 5, 28 December.** It found no error in the mathematics, but two missing credits. That four robots need the full time
   was known for every norm, and pushing robots out to the circle was known for ordinary distance. Both are now credited.
+- **Round 6, 28 December.** It found no error in the mathematics, the statement or the credits. The ten papers of the search were
+  not named. The first-time reader asked for one step of a certificate in full, and Section 4 now has one.
 
 No human referee has checked the proof, the statement or the paper.

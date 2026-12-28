@@ -115,5 +115,5 @@ cd .. && python3 build.py
 
 - **Artem Miroshnichenko** chose the problem, required a proof that a machine can check, asked for a proof that covers any
   number of robots after the case of nine, and directed the work.
-- **GPT 6.3 Astra and Claude Opus** found the proof and wrote the Lean files and the programs. Each checked the other's
+- **GPT 6.2 and 6.3 Astra and Claude Opus** found the proof and wrote the Lean files and the programs. Each checked the other's
   results.
