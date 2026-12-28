@@ -39,7 +39,9 @@ def places(route: list[Trip], now: float) -> dict[int, Spot]:
 def draw_robots(ax: Axes, spots: list[Spot], route: list[Trip], now: float) -> None:
     tint = colors(route)
     ax.add_patch(Circle((0, 0), 1, facecolor=PANEL, edgecolor=RULE, linewidth=1.6, zorder=0))
-    ax.scatter([s[0] for s in spots], [s[1] for s in spots], s=80, color=WHITE, edgecolors=FAINT, linewidths=1.8, zorder=3)
+    awake = {trip.wakes for trip in route if trip.arrives <= now}
+    fills = [FAINT if robot in awake else WHITE for robot in range(1, len(spots) + 1)]
+    ax.scatter([s[0] for s in spots], [s[1] for s in spots], s=80, color=fills, edgecolors=FAINT, linewidths=1.8, zorder=3)
     for trip in route:
         if trip.leaves <= now:
             here = between(trip, now)
@@ -57,7 +59,7 @@ def draw_bar(page: Axes, left: float, route: list[Trip], now: float) -> None:
     page.plot([at(0), at(min(now, end))], [432, 432], color=GREEN, linewidth=7, solid_capstyle="round", zorder=3)
     page.plot([at(DEADLINE)] * 2, [421, 443], color=RED, linewidth=2, zorder=4)
     done = awake == len(route)
-    words(page, (left - 4, 458), f"all awake at {end:.2f}" if done else f"{awake} of {len(route)} awake", 11.5, GREEN if done else INK, "bold", "left")
+    words(page, (left - 4, 458), f"all awake at {end:.2f}" if done else f"{awake} of {len(route)} woken", 11.5, GREEN if done else INK, "bold", "left")
     words(page, (left + 376, 458), "deadline 3.83", 11.5, RED, "bold", "right")
 
 

@@ -20,7 +20,7 @@ The theorem is proved in Lean 4, where a small program checks every step. The la
 
 *Figure 1. The black dot is the first robot. The number beside a robot is the time it wakes up, and each colour is one driver. The bars show the same times. A faster plan for sixteen robots may exist.*
 
-**Four robots need 3.83.** The first robot reaches a corner at time 1. Now two robots can drive and three are asleep. Two drivers cannot wake three robots with one trip each, so one of them starts a chain of two more trips. Every trip between corners is at least √2 long, the side of the square. The last robot therefore wakes at 1 + 2√2 or later, whatever the plan.
+**Four robots need 3.83.** The first robot reaches a corner at time 1. Now two robots can drive and three are asleep. Two drivers cannot wake three robots with one trip each, so some robot wakes only after two more trips in a row. Every trip between corners is at least √2 long, the side of the square. The last robot therefore wakes at 1 + 2√2 or later, whatever the plan.
 
 **Sixteen robots are awake at 2.63.** More robots look like more work, but every robot that wakes up becomes a helper. At time 1.41 six robots are already driving. Four of them cross the disk and wake robots on the far side.
 
@@ -46,7 +46,7 @@ The new part is that 1 + Λ is always enough. That four robots need all of it wa
 |---|---|---|---|
 |Anywhere in the disk|City-block and maximum|Any number|Bonichon et al., 2024 [1]|
 |Anywhere in the disk|Ordinary|Up to 7, and 281 or more|Bonichon et al., 2024 [2]|
-|Anywhere in the disk|Any|Up to 4, and 900 or more|[1], see Section 7|
+|Anywhere in the disk|Any|Up to 4, and 900 or more|[1], our calculation (Section 7)|
 |Convex position|Ordinary|Any number|[2]|
 |On the edge of the disk|Any|Up to 9|our earlier work [6]|
 |**Convex position**|**Any**|**Any number**|**this paper**|
@@ -74,21 +74,23 @@ Here `V` is a plane with any norm, `bigLambda V` is Λ, and `ConvexDeadline V B`
 - a robot that follows the circle for time Λ passes at least 0.425 of it;
 - a robot woken within L/8 of the starting robot, measured along the circle, can still cross the whole disk before the deadline.
 
-**Step 3. Plan by the number of robots.**
+**Step 3. Plan by the number of robots.** The plan depends on how many robots there are.
 
 ![Figure 4](figures/figure4.png)
 
-*Figure 4. The starting robot is at the bottom. The arcs show who wakes which part of the circle; the green arc at the bottom of the left picture marks the robots woken early.*
+*Figure 4. The starting robot is at the bottom. The arcs show who wakes which part of the circle. An arc on the right has the colour of the robot that wakes it. The green arc on the left marks the robots woken early.*
 
-- **17 or more.** Some five neighbours stand close together, because the average gap is small. The middle one is the starting robot. It and the robot from the centre drive round the circle in opposite directions and wake the other four on the way. Those four cross the disk. Together the six routes are long enough to cover the whole circle.
-- **10 to 16.** The same two drivers go round the circle. They miss only a far window, 0.15 of the circle, and robots woken early cross the disk to it. This can fail for some choices of the starting robot. For 13 to 16 robots we also use the plan for 17 or more, and for 14 robots two more plans. We show that these plans cannot all fail (Section 4).
+- **10 to 16.** The starting robot and the robot from the centre are the two drivers. They go round the circle in opposite directions. They miss only a far window, 0.15 of the circle, and robots woken early cross the disk to it. This can fail for some choices of the starting robot. So we try every robot as the starting robot, each with 20 or more variants of the plan. For 13 to 16 robots we also use the plan for 17 or more, and for 14 robots two more plans. We show that these plans cannot all fail (Section 4).
+- **17 or more.** Some five neighbours stand close together, because the average gap is small. The middle one is the starting robot. The two drivers wake the other four on the way, and those four cross the disk. Together the six routes are long enough to cover the whole circle.
 - **9 or fewer.** We use our earlier proof for points on the circle [6].
 
 ## 4. What did the computer do?
 
-**It showed that 20 or more plans cannot all be late at once.** For 10 to 16 robots we have that many for every starting robot, many of them variants of one idea. Each plan gets a list of the ways in which it can be late. Each way is a few inequalities between positions on the circle, for example "a robot is in the far window, and the starting robot's nearest neighbour on each side is more than L/8 away". If every plan were late, one way from each list would have to hold. No positions satisfy that. (One more list only fixes the numbering of the robots.)
+**It showed that the plans for 10 to 16 robots cannot all be late at once.** Each plan gets a list of the ways in which it can be late. Each way is a few inequalities between positions on the circle, for example "a robot is in the far window, and the starting robot's nearest neighbour on each side is more than L/8 away". If every plan were late, one way from each list would have to hold. No positions satisfy that. (One more list only fixes the numbering of the robots.)
 
-**The evidence is a certificate, a list of small steps.** A step quotes a list, quotes one inequality from a list, adds up inequalities until they contradict each other, or draws a conclusion from earlier steps.
+**One contradiction in full, for 10 robots.** Number the robots 0 to 9 round the circle. Let x₁, x₂, ... be their distances from robot 0 along the circle, as parts of its length. If robot 0 starts, one way to be late needs x₅ ≤ 0.5 and x₁ + (x₅ - x₄) > 0.118. If robot 4 starts, one way to be late needs x₄ - x₁ ≥ 0.5. But then x₁ + (x₅ - x₄) ≤ 0.5 - 0.5 = 0. So these two ways never happen together.
+
+**The evidence is a certificate, a long list of small steps.** A step takes one of the lists, takes one inequality from a way, adds up inequalities until they contradict each other, or combines earlier steps.
 
 *Table 2. The certificates.*
 
@@ -102,13 +104,13 @@ Here `V` is a plane with any norm, `bigLambda V` is Λ, and `ConvexDeadline V B`
 |15|466|12,826|40,333|
 |16|529|16,177|22,174|
 
-**The search program does not have to be trusted.** It only proposed the steps. Each step is checked twice: inside Lean and by our Python program, which builds the inequalities itself and uses only whole numbers.
+**The search program does not have to be trusted.** It only proposed the steps, and their number depends on the search, not only on the number of robots. Each step is checked twice: inside Lean and by our Python program, which builds the inequalities itself and uses only whole numbers.
 
 ## 5. How was it checked?
 
 |Check|Result|
 |---|---|
-|Lean 4 builds the proof, 1,022 files|passed, no `sorry`, only the three standard axioms|
+|Lean 4 builds the proof, 1,022 files|passed, no `sorry` (a missing proof), only the three standard axioms|
 |`lake comparator`: the proved statement is the published one, accepted by Lean's kernel and by nanoda, a separate kernel|running since 28 December 2026|
 |`leanchecker` replays every file|1,022 of 1,022|
 |`certificates.py`, whole numbers, shares no code with Lean|all 126,242 steps accepted|
@@ -192,7 +194,7 @@ d(1) + ... + d(n) + S(i) ≤ 6Λ - 8 and S(i) ≤ Λ.
 
 By Lemma 2 the left side of the first condition is at most (1 + 6/17)(8 - 4√2)Λ < 3.1702Λ. This is at most 6Λ - 8 when Λ ≥ 2.8271, and Λ ≥ 2√2 > 2.8284. The second condition follows in the same way. ∎
 
-**Ten to sixteen robots (`Boundary/`).** Measure positions along the circle in units of L/16800. By Lemma 2 a driver can follow the circle for 7,140 units in time Λ, and a robot woken within 2,100 units can still reach any point. Number the robots so that the gap after robot 0 is the shortest. The *far window* of a starting robot is the part more than 7,140 units away in both directions. The point opposite the start splits it into two sides. Suppose no plan meets the deadline. Then for every starting robot:
+**Ten to sixteen robots (`Boundary/`).** Measure positions along the circle in units of L/16800. By Lemma 2 a driver can follow the circle for 7,140 units, 17/40 of it, in time Λ, and a robot woken within 2,100 units, 1/8 of it, can still reach any point. Number the robots so that the gap after robot 0 is the shortest. The *far window* of a starting robot is the part more than 7,140 units away in both directions. The point opposite the start splits it into two sides. Suppose no plan meets the deadline. Then for every starting robot:
 
 1. *One side is late.* On one side the nearest robot is u units away, and the far window holds two robots of that side whose distances from the start differ by s, with u + s > 1,995. Otherwise the nearest robot crosses to the first of them and follows the circle. If the window holds only one robot of that side, the nearest robot reaches it in time by Lemma 3. If the side is empty before the window, the driver crosses to the window itself. (`Sweep.lean`, `Sides.lean`)
 2. *Helpers run out.* The far window holds more robots than there are within 2,100 units of the start. Otherwise each takes one. (`Windows.lean`, `Counts.lean`)

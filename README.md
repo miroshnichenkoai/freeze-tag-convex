@@ -2,6 +2,9 @@
 
 ![Four robots need time 3.83, sixteen are awake at 2.63](assets/freeze-tag.gif)
 
+Four robots at the corners of a square (left) need the full time, 3.83. Sixteen robots (right) are awake at 2.63, because
+every robot that wakes up becomes a helper.
+
 One robot is awake at the centre of a disk of radius 1, the others are asleep. A robot wakes another by driving to it, and
 from then on both can drive. How soon can all of them be awake?
 
@@ -19,7 +22,7 @@ The whole proof is in Lean 4. A literature search found no earlier proof for oth
 reviewed yet. Robots inside the band are not covered, so the full conjecture stays open.
 
 The paper is [paper/paper.pdf](paper/paper.pdf). It has 9 pages. The full proof is in the appendix, on the
-last three.
+last two.
 
 ## Check it yourself
 
@@ -31,8 +34,9 @@ python3 check/schedules.py 2026 60 4 5 8 10 12 16 17 30
 ```
 
 The first script checks the largest calculation of the proof, the case of 10 to 16 robots, in whole numbers. It should accept
-all 126242 steps. The second one draws 60 random norms and placements for each listed size, finds a plan for each and
-measures it in exact fractions. Every plan should meet the deadline. The number 2026 is the random seed.
+all 126,242 steps. The second one draws 60 random norms and placements for each listed size, finds a plan for each and
+measures it in exact fractions. Every plan should meet the deadline. The number 2026 is the random seed. The larger
+run of the paper, 42,000 placements, is in `evidence/schedules.txt`.
 
 To check the proof in Lean, install [elan](https://github.com/leanprover/elan) and run:
 

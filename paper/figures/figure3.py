@@ -2,7 +2,7 @@ from math import hypot, sqrt
 
 from matplotlib.patches import Circle
 
-from style import BLUE, FAINT, GREEN, INK, ORANGE, PANEL, SOFT, WHITE, Spot, arrow, canvas, disk, dots, new_figure, region, save, set_style, words
+from style import BLUE, INK, ORANGE, PANEL, SOFT, WHITE, Spot, arrow, canvas, disk, dots, new_figure, region, save, set_style, words
 
 WIDTH, HEIGHT = 1120, 520
 ROBOTS: tuple[Spot, ...] = ((-0.62, -0.18), (-0.30, -0.52), (0.16, -0.60), (0.62, -0.34), (0.74, 0.10), (0.46, 0.38),
@@ -46,7 +46,7 @@ def draw() -> None:
     for i, j in pairs:
         right.plot([ROBOTS[i][0], ROBOTS[j][0]], [ROBOTS[i][1], ROBOTS[j][1]], color=BLUE, linewidth=2, linestyle=(0, (4, 3)), zorder=2)
         right.plot([images[i][0], images[j][0]], [images[i][1], images[j][1]], color=ORANGE, linewidth=2.4, zorder=3)
-    dots(right, list(ROBOTS), 34, WHITE, FAINT)
+    dots(right, list(ROBOTS), 40, WHITE, BLUE)
     dots(right, images, 70, WHITE, ORANGE)
     dots(right, [(0.0, 0.0)], 62, INK, INK)
     words(page, (22, 30), "Push every robot out to the circle", 15, INK, "bold", "left")

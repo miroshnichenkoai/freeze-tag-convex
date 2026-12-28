@@ -18,3 +18,7 @@ td:has(> strong) { background: #f4f6f7; }
 p:has(> em:only-child) { break-after: avoid; }
 p:has(> img) + p:has(> em:only-child) { break-after: auto; }
 li p { margin: 3pt 0; }
+#appendix-the-proof { break-before: page; }
+#appendix-the-proof ~ * { font-size: 10.6pt; }
+#appendix-the-proof ~ * code { font-size: 8.4pt; }
+#references { break-before: page; }
