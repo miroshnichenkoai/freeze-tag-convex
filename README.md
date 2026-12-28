@@ -5,8 +5,8 @@
 Four robots at the corners of a square (left) need the full time, 3.83. Sixteen robots (right) are awake at 2.63, because
 every robot that wakes up becomes a helper.
 
-One robot is awake at the centre of a disk of radius 1, the others are asleep. A robot wakes another by driving to it, and
-from then on both can drive. How soon can all of them be awake?
+One robot is awake at the centre of a disk of radius 1, the others are asleep. A robot wakes another by driving to it at
+speed 1, and from then on both can drive. How soon can all of them be awake?
 
 Four robots at the corners of a square need time 1 + 2√2, about 3.83. Bonichon, Casteigts, Gavoille and Hanusse
 [conjectured in 2024](https://arxiv.org/abs/2402.03258) that no number of robots needs more. They expect the same for every
@@ -47,10 +47,10 @@ LEAN_NUM_THREADS=8 lake build FreezeTag Challenge Solution
 lake env lean Axioms.lean
 ```
 
-On a laptop with 14 cores and 30 GB of memory, limited to 8 cores and 27 GB, the build took 51 minutes in two runs. In the
-first one, 45 minutes long, 5 files stopped with code 137, which means that memory ran out. The second one, with 3 threads,
-continued from there. The largest file needs 13 GB, so with less memory use fewer threads from the start. The log is in
-`evidence/build.txt`.
+On a laptop with 14 cores and 30 GB of memory, a build from a fresh clone took 2 hours 50 minutes, limited to 8 cores and
+19 GB. With 5 threads, 10 files stopped with code 137, which means that memory ran out. We ran the command again with 1 thread,
+and it continued from there. An earlier build with 27 GB and up to 8 threads took about 50 minutes in several runs. The largest
+file needs 13 GB. The log is in `evidence/build.txt`.
 
 The last command should list only `propext`, `Classical.choice` and `Quot.sound`.
 
@@ -114,8 +114,8 @@ cd .. && python3 build.py
 ## Notes
 
 - Robots may also stand in the middle of a side of the band, all on one line, or several at one point.
-- For other norms the known results cover up to 4 robots and every number from 900 on. The number 900 is our calculation from
-  Proposition 15 of the 2024 paper.
+- For other norms the known results cover up to 4 robots and every number from 929 on. The number 929 is our calculation with
+  the method of Proposition 15 of the 2024 paper. Section 7 of our paper says why it is not 900, as the printed formula gives.
 - The programs that searched for the certificates are not included. The proof does not depend on them.
 
 ## Credits

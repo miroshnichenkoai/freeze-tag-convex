@@ -40,8 +40,8 @@ We did not search Google Scholar.
 ## Reviews
 
 Claude Fable 5.2 reviewed the repository in several rounds, each by fresh readers that saw only the repository and the source
-papers. In rounds 1, 2, 5 and 6 one reader checked the mathematics and another one read the text for the first time. In round 7
-one reader did both.
+papers. In rounds 1, 2, 5 and 6 one reader checked the mathematics and another one read the text for the first time. In rounds
+7 and 8 one reader did both.
 
 - **Rounds 1 to 4, 27 December.** They found no error in the mathematics. Rounds 3 and 4 corrected a rounded sum, the
   statement of what was known for other norms, and the source of the number 900.
@@ -53,5 +53,8 @@ one reader did both.
   not named. The first-time reader asked for one step of a certificate in full, and Section 4 now has one.
 - **Round 7, 28 December.** It found no error in the mathematics. The abstract left out that norms related to the three known
   ones by a linear map were covered before. The README did not say where the comparator comes from.
+- **Round 8, 28 December.** It found no error in our mathematics. The number 900 in the table of known results was wrong. We had
+  taken it from the printed formula of Proposition 15 in the 2024 paper, and the proof of that proposition gives 929. The README
+  had left out that the build ran out of memory more than once.
 
 No human referee has checked the proof, the statement or the paper.

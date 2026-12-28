@@ -46,7 +46,7 @@ The new part is that 1 + Λ is always enough. That four robots need all of it wa
 |---|---|---|---|
 |Anywhere in the disk|City-block and maximum|Any number|Bonichon et al., 2024 [1]|
 |Anywhere in the disk|Ordinary|Up to 7, and 281 or more|Bonichon et al., 2024 [2]|
-|Anywhere in the disk|Any|Up to 4, and 900 or more|[1], our calculation (Section 7)|
+|Anywhere in the disk|Any|Up to 4, and 929 or more|[1], our calculation (Section 7)|
 |Convex position|Ordinary|Any number|[2]|
 |On the edge of the disk|Any|Up to 9|our earlier work [6]|
 |**Convex position**|**Any**|**Any number**|**this paper**|
@@ -88,7 +88,7 @@ Here `V` is a plane with any norm, `bigLambda V` is Λ, and `ConvexDeadline V B`
 
 **It showed that the plans for 10 to 16 robots cannot all be late at once.** Each plan gets a list of the ways in which it can be late. Each way is a few inequalities between positions on the circle, for example "a robot is in the far window, and the starting robot's nearest neighbour on each side is more than L/8 away". If every plan were late, one way from each list would have to hold. No positions satisfy that. (One more list only fixes the numbering of the robots.)
 
-**One contradiction in full, for 10 robots.** Number the robots 0 to 9 round the circle. Let x₁, x₂, ... be their distances from robot 0 along the circle, as parts of its length. If robot 0 starts, the plan can be late because of robots 4 and 5 in the far window. This way needs x₅ ≤ 0.5 and x₁ + (x₅ - x₄) > 0.118. If robot 4 starts, the plan can be late because of robot 1 in the far window. This way needs x₄ - x₁ ≥ 0.5. But then x₁ + (x₅ - x₄) ≤ 0.5 - 0.5 = 0, so the two ways never happen together. (Both are condition 1 of the Appendix, where 0.118 is 1,995/16,800.)
+**One contradiction in full, for 10 robots.** Number the robots 0 to 9 round the circle. Let x₁, x₂, ... be their distances from robot 0 along the circle, as parts of its length. If robot 0 starts, the plan can be late because of robots 4 and 5 in the far window. This way needs x₅ ≤ 0.5 and x₁ + (x₅ - x₄) > 0.11875. If robot 4 starts, the plan can be late because of robot 1 in the far window. This way needs x₄ - x₁ ≥ 0.5. But then x₁ + (x₅ - x₄) ≤ 0.5 - 0.5 = 0, so the two ways never happen together. (Both are condition 1 of the Appendix, where 0.11875 is 1,995/16,800.)
 
 **The evidence is a certificate, a long list of small steps.** A step takes a list, takes an inequality from a way, adds up inequalities until they contradict each other, or combines earlier steps.
 
@@ -133,7 +133,7 @@ The problem is from [4]. The conjecture is from [1], which proves it for city-bl
 
 **Ordinary distance.** The convex case is proved in [2], with full proofs in [3]. Robots are pushed out to the circle in [3] and in [7, Lemma 18], and Step 1 extends this to every norm. For robots anywhere in the disk the best published bound is 4.31 [8], against the conjectured 3.83.
 
-**Other norms.** The authors of [1] state their result for up to 4 robots. We computed the number 900 from their Proposition 15, their bound of 4 on half the perimeter of the unit disk, and Λ ≥ 2√2 [5]. For some norms the same calculation gives a smaller number. A norm that becomes ordinary, city-block or maximum distance after a linear map, for example one whose disk is an ellipse, was covered before as well.
+**Other norms.** The authors of [1] state their result for up to 4 robots. We computed the number 929 with the method of their Proposition 15, their bound of 4 on half the perimeter of the unit disk, and Λ ≥ 2√2 [5]. Their formula as printed gives 900. But the method needs 30 robots in the fullest of 32 equal sectors, and 900 robots guarantee only 29. For some norms the same calculation gives a smaller number. A norm that becomes ordinary, city-block or maximum distance after a linear map, for example one whose disk is an ellipse, was covered before as well.
 
 **Robots inside the band.** For ordinary distance, [9] conjectures that the worst placements lie on the circle. If that is true in every norm, Theorem 1 gives the full conjecture.
 
