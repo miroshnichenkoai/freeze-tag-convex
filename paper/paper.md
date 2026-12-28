@@ -12,7 +12,7 @@ Four robots at the corners of the largest square in the disk need time 1 + 2√2
 
 **We prove the conjecture for robots in convex position.** Stretch a rubber band around the sleeping robots. They are in convex position if every one of them touches the band. **In every norm, any number of such robots can be awake by time 1 + Λ.** Before, this was known for every number of robots only with ordinary, city-block and maximum distance, and with norms that a linear change of coordinates turns into one of them.
 
-The theorem is proved in Lean 4 with its library Mathlib [10, 11], where a small program, the kernel, checks every step. The largest part, the case of 10 to 16 robots, is a calculation that a second program repeats without Lean. To the best of our knowledge the result for all other norms is new. No human referee has checked it yet. Robots inside the band are not covered, so the full conjecture stays open.
+The theorem is proved in Lean 4 with its library Mathlib [10, 11], where a small program, the kernel, checks every step. A second, separate kernel accepts the proof too. The largest part, the case of 10 to 16 robots, is a calculation that a second program repeats without Lean. To the best of our knowledge the result for all other norms is new. No human referee has checked it yet. Robots inside the band are not covered, so the full conjecture stays open.
 
 ## 1. Four robots and sixteen
 
@@ -111,7 +111,7 @@ Here `V` is a plane with any norm, `bigLambda V` is Λ, and `ConvexDeadline V B`
 |Check|Result|
 |---|---|
 |Lean 4 builds the proof, 1,022 files|passed, no `sorry` (a missing proof), only the three standard axioms|
-|`lake comparator`: the proved statement is the published one, accepted by Lean's kernel and by nanoda, a separate kernel|running since 28 December 2026|
+|`lake comparator`: the proved statement is the published one, accepted by Lean's kernel and by nanoda, a separate kernel|passed in both kernels|
 |`leanchecker` sends every file through Lean's kernel again|1,022 of 1,022|
 |`certificates.py`, whole numbers, shares no code with Lean|all 126,242 steps accepted|
 |One change in each of 6,978 randomly chosen steps|all 6,978 rejected|

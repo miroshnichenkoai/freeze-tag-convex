@@ -1,8 +1,8 @@
 # What was checked
 
 The checks ran on 27 and 28 December 2026. The Lean checks ran on Linux (14 cores, 30 GB of memory) on commit `1049068`. The
-folder `lean/` has not changed since. The comparator used the files that we had already built. If you do not trust them, run it
-in a fresh clone.
+folder `lean/` has not changed since. The comparator ran for 8 hours 49 minutes and used the files that we had already built. If
+you do not trust them, run it in a fresh clone. We removed 1 MB of style warnings from its report, nothing else.
 
 | File | Check | Command |
 |---|---|---|

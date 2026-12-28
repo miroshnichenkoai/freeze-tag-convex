@@ -18,8 +18,9 @@ sleeping robots touches every one. **In every norm, any number of such robots ca
 known for every number of robots only with ordinary, city-block and maximum distance, and with norms that a linear change of
 coordinates turns into one of them. That four robots need the full time was known for every norm.
 
-The whole proof is in Lean 4. A literature search found no earlier proof for other norms. The paper has not been peer
-reviewed yet. Robots inside the band are not covered, so the full conjecture stays open.
+The whole proof is in Lean 4. Two separate kernels, the programs that check every step, accept it. A literature search found
+no earlier proof for other norms. The paper has not been peer reviewed yet. Robots inside the band are not covered, so the
+full conjecture stays open.
 
 The paper is [paper/paper.pdf](paper/paper.pdf). It has 9 pages. The full proof is in the appendix, on the
 last two.
@@ -60,6 +61,8 @@ nanoda. Both tools come with this version of Lean. Install `bubblewrap`, which k
 ```
 PATH="$(dirname "$(elan which lean)"):$PATH" lake comparator --json
 ```
+
+This took almost 9 hours on the same laptop.
 
 ## What is proved
 
