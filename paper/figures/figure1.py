@@ -67,7 +67,7 @@ def draw() -> None:
     draw_clock(page, 566, "16 robots", many)
     limit = 190 + DEADLINE * 212
     page.plot([limit, limit], [490, 594], color=RED, linewidth=2, linestyle=(0, (4, 3)), zorder=4)
-    words(page, (limit - 8, 611), "deadline 1 + 2√2 = 3.83", 12.5, RED, "bold", "right")
+    words(page, (limit - 8, 611), "deadline 1 + 2√2 ≈ 3.83", 12.5, RED, "bold", "right")
     page.plot([560, 560], [20, 460], color=FAINT, linewidth=1, zorder=0)
     save(fig, "figure1.png")
 

@@ -6,13 +6,14 @@ position, that is, when a rubber band stretched around them touches every one.
 
 **Theorem.** For every norm on the plane and every finite number of robots in convex position in the unit disk, all
 robots can be awake by time 1 + Λ, and no smaller deadline works for every placement. Λ is half the perimeter of the
-largest parallelogram inside the disk: 2√2 for ordinary distance, 4 for city-block distance. Four robots already need
-the full time.
+parallelogram with the longest perimeter inside the disk: 2√2 for ordinary distance, 4 for city-block distance. Four
+robots already need the full time; that part was known ([Theorem 3](https://arxiv.org/abs/2402.03258)).
 
 This settles the convex case of a [2024 conjecture](https://arxiv.org/abs/2402.03258) (Conjecture 6 there). As far as
-we know, that case was proved before only for ordinary and city-block distance; for other norms the known results
-cover up to 4 robots and every number from 900 on (for some norms from a smaller number on), and our own earlier work
-up to 9 robots on the unit circle. Robots inside the band are not covered, so the conjecture itself stays open.
+we know, that case was proved before only for ordinary, city-block and crane (maximum) distance; for other norms the
+known results cover up to 4 robots and every number from 900 on (for some norms from a smaller number on), and our own
+earlier work up to 9 robots on the unit circle. Robots inside the band are not covered, so the conjecture itself stays
+open.
 
 **Read the article: [PDF](paper/article.pdf) or [text](paper/article.md).** It starts with an example and ends with the
 full proof.
@@ -23,9 +24,10 @@ full proof.
 
 1. Every robot is pushed out to the unit circle. No two robots come closer, so it is enough to plan for the circle.
 2. The length of the circle is compared with Λ. A driver can pass at least 0.425 of the circle in time Λ.
-3. For 17 robots or more, five close neighbours give two drivers and four helpers, enough for the whole circle.
-4. For 10 to 16 robots, we have several plans for each choice of the robot woken first. A certificate shows that they cannot all
-   fail.
+3. For 17 robots or more, some five neighbours are close together. The first robot and the middle one of the five drive
+   round the circle, the other four help. Their six routes cover the whole circle.
+4. For 10 to 16 robots, we have 20 or more plans for each choice of the robot woken first. A certificate shows that they
+   cannot all fail.
 5. For 9 robots or fewer we use our [earlier proof](https://github.com/miroshnichenkoai/freeze-tag-nine), included here.
 
 | File | Purpose |
@@ -60,6 +62,10 @@ python3 -I check/schedules.py 2026 60 4 5 8 10 12 16 17 30
 
 ```bash
 python3 check/half_circle.py
+```
+
+```bash
+python3 check/mutations.py 10 11 12 13 14 15 16
 ```
 
 The arguments of `schedules.py` are the random seed, the number of placements for each size, and the sizes.

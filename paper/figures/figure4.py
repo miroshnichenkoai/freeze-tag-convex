@@ -68,7 +68,7 @@ def draw() -> None:
     words(page, (24, 30), "10 to 16 robots", 16, INK, "bold", "left")
     words(page, (24, 74), "Two drivers go round. A robot woken early\ncan cross the disk to one far robot.", 12.5, SOFT, "normal", "left")
     words(page, (584, 30), "17 robots and more", 16, INK, "bold", "left")
-    words(page, (584, 74), "Five close robots give two drivers and four helpers.\nSix routes are long enough for the whole circle.", 12.5, SOFT, "normal", "left")
+    words(page, (584, 74), "The first robot and the middle one of five drive,\nthe other four help. Six routes cover the circle.", 12.5, SOFT, "normal", "left")
     middle_sizes(disk(fig, (0.02, 0.0, 0.46, 0.86), 1.38))
     large_sizes(disk(fig, (0.52, 0.0, 0.46, 0.86), 1.38))
     save(fig, "figure4.png")
