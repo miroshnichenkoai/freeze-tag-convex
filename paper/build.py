@@ -5,7 +5,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-WIDTHS = {1: 80, 2: 82, 3: 82, 4: 82}
+WIDTHS = {1: 78, 2: 82, 3: 82, 4: 82}
 
 
 def page_html(folder: Path) -> str:

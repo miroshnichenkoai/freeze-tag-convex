@@ -15,8 +15,8 @@ and 4.
 
 This repository proves the conjecture for robots in convex position, that is, when a rubber band stretched around the
 sleeping robots touches every one. **In every norm, any number of such robots can be awake by time 1 + Λ.** Before, this was
-known for every number of robots only with ordinary, city-block and maximum distance. That four robots need the full time was
-known for every norm.
+known for every number of robots only with ordinary, city-block and maximum distance, and with norms that a linear change of
+coordinates turns into one of them. That four robots need the full time was known for every norm.
 
 The whole proof is in Lean 4. A literature search found no earlier proof for other norms. The paper has not been peer
 reviewed yet. Robots inside the band are not covered, so the full conjecture stays open.
@@ -51,8 +51,14 @@ On a laptop with 14 cores and 30 GB of memory, limited to 8 cores and 27 GB, the
 13 GB. If some files stop with code 137, they ran out of memory. Run the build again with `LEAN_NUM_THREADS=2`, and it
 continues from there.
 
-The last command should list only `propext`, `Classical.choice` and `Quot.sound`. To compare the proved statement with the one
-in `Challenge.lean` and check it with a second kernel, run `lake comparator --json`. It needs `nanoda_bin` on the path.
+The last command should list only `propext`, `Classical.choice` and `Quot.sound`.
+
+On Linux you can also compare the proved statement with the one in `Challenge.lean` and check the proof with a second kernel,
+nanoda. Both tools come with this version of Lean. Install `bubblewrap`, which keeps the build in a sandbox, and run in `lean`:
+
+```
+PATH="$(dirname "$(elan which lean)"):$PATH" lake comparator --json
+```
 
 ## What is proved
 

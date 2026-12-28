@@ -1,13 +1,14 @@
 # What was checked
 
 The checks ran on 27 and 28 December 2026. The Lean checks ran on Linux (14 cores, 30 GB of memory) on commit `1049068`. The
-folder `lean/` has not changed since.
+folder `lean/` has not changed since. The comparator used the files that we had already built. If you do not trust them, run it
+in a fresh clone.
 
 | File | Check | Command |
 |---|---|---|
 | `build.txt` | The proof builds from an empty build folder | `lake build FreezeTag Challenge Solution` |
 | `axioms.txt` | Axioms behind the main theorem and its two halves | `lake env lean Axioms.lean` |
-| `comparator_report.json` | The proved statement is the one of `Challenge.lean`; Lean's kernel and nanoda accept the proof | `lake comparator --json` |
+| `comparator_report.json` | The proved statement is the one of `Challenge.lean`; Lean's kernel and nanoda accept the proof | `lake comparator --json`, see the main README |
 | `leanchecker.txt` | `leanchecker` replays each of the 1,022 files | `lake env leanchecker FreezeTag.ConvexPosition` and so on |
 | `certificates.txt` | The certificates for 10 to 16 robots, in whole numbers | `python3 check/certificates.py 10 11 12 13 14 15 16` |
 | `mutations.txt` | Damaged certificates are rejected | `python3 check/mutations.py 10 11 12 13 14 15 16` |
@@ -39,7 +40,8 @@ We did not search Google Scholar.
 ## Reviews
 
 Claude Fable 5.2 reviewed the repository in several rounds, each by fresh readers that saw only the repository and the source
-papers. In rounds 1, 2, 5 and 6 one reader checked the mathematics and another one read the text for the first time.
+papers. In rounds 1, 2, 5 and 6 one reader checked the mathematics and another one read the text for the first time. In round 7
+one reader did both.
 
 - **Rounds 1 to 4, 27 December.** They found no error in the mathematics. Rounds 3 and 4 corrected a rounded sum, the
   statement of what was known for other norms, and the source of the number 900.
@@ -49,5 +51,7 @@ papers. In rounds 1, 2, 5 and 6 one reader checked the mathematics and another o
   was known for every norm, and pushing robots out to the circle was known for ordinary distance. Both are now credited.
 - **Round 6, 28 December.** It found no error in the mathematics, the statement or the credits. The ten papers of the search were
   not named. The first-time reader asked for one step of a certificate in full, and Section 4 now has one.
+- **Round 7, 28 December.** It found no error in the mathematics. The abstract left out that norms related to the three known
+  ones by a linear map were covered before. The README did not say where the comparator comes from.
 
 No human referee has checked the proof, the statement or the paper.

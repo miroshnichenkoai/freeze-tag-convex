@@ -8,11 +8,11 @@ Repository: https://github.com/miroshnichenkoai/freeze-tag-convex
 
 One robot is awake at the centre of a disk of radius 1. The others sleep somewhere in the disk. A robot wakes another by driving to it at speed 1, and from then on both can drive. The **freeze-tag problem** asks how soon all of them can be awake [4].
 
-Four robots at the corners of the largest square in the disk need time 1 + 2√2, about 3.83. In 2024 Bonichon, Casteigts, Gavoille and Hanusse conjectured that no number of robots needs more, wherever they sleep [1]. They expect the same for every **norm**, that is, for every way of measuring distance. The time is then 1 + Λ, where the number Λ depends on the norm and lies between 2√2 and 4.
+Four robots at the corners of the largest square in the disk need time 1 + 2√2, about 3.83. In 2024 Bonichon, Casteigts, Gavoille and Hanusse conjectured that no number of robots needs more, wherever they sleep [1]. They expect the same for every **norm**, that is, for every way of measuring distance. The time is then 1 + Λ, where Λ depends on the norm and lies between 2√2 and 4.
 
-**We prove the conjecture for robots in convex position.** Stretch a rubber band around the sleeping robots. They are in convex position if every one of them touches the band. **In every norm, any number of such robots can be awake by time 1 + Λ.** Before, this was known for every number of robots only with ordinary, city-block and maximum distance.
+**We prove the conjecture for robots in convex position.** Stretch a rubber band around the sleeping robots. They are in convex position if every one of them touches the band. **In every norm, any number of such robots can be awake by time 1 + Λ.** Before, this was known for every number of robots only with ordinary, city-block and maximum distance, and with norms that a linear change of coordinates turns into one of them.
 
-The theorem is proved in Lean 4, where a small program checks every step. The largest part, the case of 10 to 16 robots, is a calculation that a second program repeats without Lean. To the best of our knowledge the result for all other norms is new. No human referee has checked it yet. Robots inside the band are not covered, so the full conjecture stays open.
+The theorem is proved in Lean 4 with its library Mathlib [10, 11], where a small program, the kernel, checks every step. The largest part, the case of 10 to 16 robots, is a calculation that a second program repeats without Lean. To the best of our knowledge the result for all other norms is new. No human referee has checked it yet. Robots inside the band are not covered, so the full conjecture stays open.
 
 ## 1. Four robots and sixteen
 
@@ -78,7 +78,7 @@ Here `V` is a plane with any norm, `bigLambda V` is Λ, and `ConvexDeadline V B`
 
 ![Figure 4](figures/figure4.png)
 
-*Figure 4. The starting robot is at the bottom. The arcs show who wakes which part of the circle. An arc on the right has the colour of the robot that wakes it. The green arc on the left marks the robots woken early.*
+*Figure 4. The starting robot is at the bottom. The arcs show who wakes which part of the circle. In the right panel each arc has the colour of the robot that wakes it. In the left panel the green arc marks the robots woken early.*
 
 - **10 to 16.** The starting robot and the robot from the centre are the two drivers. They go round the circle in opposite directions. They miss only a far window, 0.15 of the circle, and robots woken early cross the disk to it. This can fail for some choices of the starting robot. So we try every robot as the starting robot, each with 20 or more variants of the plan. For 13 to 16 robots we also use the plan for 17 or more, and for 14 robots two more plans. We show that these plans cannot all fail (Section 4).
 - **17 or more.** Some five neighbours stand close together, because the average gap is small. The middle one is the starting robot. The two drivers wake the other four on the way, and those four cross the disk. Together the six routes are long enough to cover the whole circle.
@@ -88,9 +88,9 @@ Here `V` is a plane with any norm, `bigLambda V` is Λ, and `ConvexDeadline V B`
 
 **It showed that the plans for 10 to 16 robots cannot all be late at once.** Each plan gets a list of the ways in which it can be late. Each way is a few inequalities between positions on the circle, for example "a robot is in the far window, and the starting robot's nearest neighbour on each side is more than L/8 away". If every plan were late, one way from each list would have to hold. No positions satisfy that. (One more list only fixes the numbering of the robots.)
 
-**One contradiction in full, for 10 robots.** Number the robots 0 to 9 round the circle. Let x₁, x₂, ... be their distances from robot 0 along the circle, as parts of its length. If robot 0 starts, one way to be late needs x₅ ≤ 0.5 and x₁ + (x₅ - x₄) > 0.118. If robot 4 starts, one way to be late needs x₄ - x₁ ≥ 0.5. But then x₁ + (x₅ - x₄) ≤ 0.5 - 0.5 = 0. So these two ways never happen together.
+**One contradiction in full, for 10 robots.** Number the robots 0 to 9 round the circle. Let x₁, x₂, ... be their distances from robot 0 along the circle, as parts of its length. If robot 0 starts, the plan can be late because of robots 4 and 5 in the far window. This way needs x₅ ≤ 0.5 and x₁ + (x₅ - x₄) > 0.118. If robot 4 starts, the plan can be late because of robot 1 in the far window. This way needs x₄ - x₁ ≥ 0.5. But then x₁ + (x₅ - x₄) ≤ 0.5 - 0.5 = 0, so the two ways never happen together. (Both are condition 1 of the Appendix, where 0.118 is 1,995/16,800.)
 
-**The evidence is a certificate, a long list of small steps.** A step takes one of the lists, takes one inequality from a way, adds up inequalities until they contradict each other, or combines earlier steps.
+**The evidence is a certificate, a long list of small steps.** A step takes a list, takes an inequality from a way, adds up inequalities until they contradict each other, or combines earlier steps.
 
 *Table 2. The certificates.*
 
@@ -104,7 +104,7 @@ Here `V` is a plane with any norm, `bigLambda V` is Λ, and `ConvexDeadline V B`
 |15|466|12,826|40,333|
 |16|529|16,177|22,174|
 
-**The search program does not have to be trusted.** It only proposed the steps, and their number depends on the search, not only on the number of robots. Each step is checked twice: inside Lean and by our Python program, which builds the inequalities itself and uses only whole numbers.
+**The search program does not have to be trusted.** It only proposed the steps, and their number depends on the search, not only on the number of robots. Each step is checked twice: in Lean and by our Python program, which builds the inequalities itself in whole numbers.
 
 ## 5. How was it checked?
 
@@ -112,10 +112,10 @@ Here `V` is a plane with any norm, `bigLambda V` is Λ, and `ConvexDeadline V B`
 |---|---|
 |Lean 4 builds the proof, 1,022 files|passed, no `sorry` (a missing proof), only the three standard axioms|
 |`lake comparator`: the proved statement is the published one, accepted by Lean's kernel and by nanoda, a separate kernel|running since 28 December 2026|
-|`leanchecker` replays every file|1,022 of 1,022|
+|`leanchecker` sends every file through Lean's kernel again|1,022 of 1,022|
 |`certificates.py`, whole numbers, shares no code with Lean|all 126,242 steps accepted|
 |One change in each of 6,978 randomly chosen steps|all 6,978 rejected|
-|`schedules.py`, exact fractions: random norms with Λ from 2.8285 to 4, placements of 1 to 60 robots in convex position|a plan in time for all 42,000 placements|
+|`schedules.py`, exact fractions: random norms with Λ from 2.8285 to 4, 28 sizes from 1 to 60 robots in convex position|a plan in time for all 42,000 placements|
 |Every plan for the four robots of Figure 2, in 1,500 random norms|the best one takes exactly 1 + Λ|
 |GPT 6.3 Astra, which also wrote part of the proof, translates the Lean statement back to English without seeing this text; a second session compares it with the conjecture in [1]|no difference, apart from convex position|
 
