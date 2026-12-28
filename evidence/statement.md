@@ -1,6 +1,6 @@
-# Does the Lean statement say what the article claims?
+# Does the Lean statement say what the paper claims?
 
-Two GPT 6.3 sessions read `lean/Challenge.lean` on 27 December 2026.
+Two GPT 6.3 Astra sessions read `lean/Challenge.lean` on 27 December 2026.
 
 - **First reader.** It saw only the Lean file, with the names replaced by neutral ones, and wrote down in plain words what
   the theorem says. Its text is below without changes. The names there: `spreadConst` is `bigLambda`, `BTree` is `WTree`,
@@ -27,7 +27,7 @@ Neither reader judged whether the theorem is true. That is the job of Lean.
 The first reader's text differs from the paper in one word only: its root is the first sleeping robot, and the root in the
 paper is the robot that is awake.
 
-What a reader of the article should know, according to the second reader:
+What a reader of the paper should know, according to the second reader:
 
 - this is a restricted version of Conjecture 6 of the paper, not the conjecture itself;
 - convex position here means that every robot is on the boundary of the hull, not that it is a corner;

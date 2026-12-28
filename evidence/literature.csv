@@ -1,0 +1,63 @@
+year,title,link,cites,mentions waking robots,abstract available
+2026,Freeze-Tag with Return,https://doi.org/10.4230/lipics.mfcs.2026.43,"Alipour et al. 2025; Arkin et al. 2002; Arkin et al. 2006; Bonichon et al. 2024, Euclidean; Bonichon et al. 2024, L1; Najafi Yazdi et al. 2015; Pedrosa, Silva 2023",yes,yes
+2026,Geometric freeze-tag problem,https://doi.org/10.1007/s10458-026-09738-8,"Alipour et al. 2024; Arkin et al. 2003; Arkin et al. 2006; Bonichon et al. 2024, Euclidean; Bonichon et al. 2024, L1; Najafi Yazdi et al. 2015; Pedrosa, Silva 2023",yes,no
+2025,Algorithms for the Freeze-Tag and related swarm robotics problems,https://doi.org/10.47749/t/unicamp.2025.1501020,Arkin et al. 2002; Arkin et al. 2003; Arkin et al. 2006; Najafi Yazdi et al. 2015,yes,yes
+2025,An XP Approximation Scheme for AFTP in 2D,https://doi.org/10.5753/etc.2025.8627,"Arkin et al. 2003; Arkin et al. 2006; Pedrosa, Silva 2023",yes,yes
+2025,Distributed Freeze Tag: a sustainable solution to discover and wake-up a robot swarm,https://doi.org/10.1145/3732772.3733538,"Alipour et al. 2024; Arkin et al. 2003; Arkin et al. 2006; Bonichon et al. 2024, Euclidean; Bonichon et al. 2024, L1; Najafi Yazdi et al. 2015",yes,yes
+2025,Freeze-Tag is Strongly NP-hard in 2D with Lp Distances,https://doi.org/10.48550/arxiv.2509.14357,"Alipour et al. 2024; Arkin et al. 2002; Arkin et al. 2003; Arkin et al. 2006; Bonichon et al. 2024, Euclidean; Bonichon et al. 2024, L1",yes,yes
+2025,Geometric Freeze-Tag Problem,https://doi.org/10.65109/zxse4458,"Arkin et al. 2002; Arkin et al. 2003; Arkin et al. 2006; Bonichon et al. 2024, Euclidean; Bonichon et al. 2024, L1; Najafi Yazdi et al. 2015; Pedrosa, Silva 2023",yes,yes
+2025,Improved Wake-Up Time For Euclidean Freeze-Tag Problem,https://doi.org/10.48550/arxiv.2507.16269,"Alipour et al. 2024; Arkin et al. 2002; Arkin et al. 2003; Arkin et al. 2006; Bonichon et al. 2024, Euclidean; Bonichon et al. 2024, L1; Najafi Yazdi et al. 2015; Pedrosa, Silva 2023",yes,yes
+2025,The Marco Polo Problem: A Combinatorial Approach to Geometric Localization,https://doi.org/10.48550/arxiv.2504.17955,"Arkin et al. 2003; Arkin et al. 2006; Bonichon et al. 2024, Euclidean; Bonichon et al. 2024, L1; Pedrosa, Silva 2023",no,yes
+2025,The Rectilinear Marco Polo Problem,https://doi.org/10.48550/arxiv.2508.14820,"Arkin et al. 2003; Arkin et al. 2006; Bonichon et al. 2024, Euclidean; Bonichon et al. 2024, L1; Pedrosa, Silva 2023",no,yes
+2024,Freeze-Tag in L1 has Wake-up Time Five,https://doi.org/10.4230/lipics.disc.2024.9,"Arkin et al. 2002; Arkin et al. 2003; Arkin et al. 2006; Najafi Yazdi et al. 2015; Pedrosa, Silva 2023",yes,yes
+2024,Technical Report Column,https://doi.org/10.1145/3674159.3674162,"Bonichon et al. 2024, L1",no,yes
+2023,Freeze-Tag Remains NP-hard on Binary and Ternary Trees,https://doi.org/10.5753/etc.2023.229327,Arkin et al. 2002; Arkin et al. 2003; Arkin et al. 2006,yes,yes
+2023,Freeze-Tag is NP-hard in 3D with L1 distance,https://doi.org/10.1016/j.procs.2023.08.248,Arkin et al. 2002; Arkin et al. 2003; Arkin et al. 2006,yes,yes
+2023,Technical Report Column,https://doi.org/10.1145/3604943.3604946,"Pedrosa, Silva 2023",no,yes
+2022,Approximation algorithms for the freeze tag problem inside polygons,https://doi.org/10.22108/toc.2025.143753.2229,Arkin et al. 2006,yes,yes
+2021,A PTAS for the Min-Max Euclidean Multiple TSP,https://doi.org/10.48550/arxiv.2112.04325,Arkin et al. 2006,no,yes
+2020,Broadcasting a file in a communication network,https://doi.org/10.1007/s10951-020-00643-w,Arkin et al. 2003; Arkin et al. 2006,no,yes
+2019,An Optimal Algorithm for Online Freeze-Tag,https://doi.org/10.4230/lipics.fun.2021.8,Arkin et al. 2003; Arkin et al. 2006; Najafi Yazdi et al. 2015,yes,yes
+2019,Asynchronous Network Formation in Unknown Unbounded Environments,https://doi.org/10.1109/icra.2019.8794031,Arkin et al. 2006,no,yes
+2018,Multimedia streaming using D2D in 5G ultra dense networks,https://doi.org/10.1109/ccnc.2018.8319230,Arkin et al. 2006,no,yes
+2016,Applying Tabu Search to the Freeze-Tag Problem,https://doi.org/10.1109/csiec.2016.7482136,Arkin et al. 2002; Arkin et al. 2003; Najafi Yazdi et al. 2015,yes,yes
+2016,Optimal parameter value of Zhang equivalence for MVN redundancy resolution at velocity and acceleration levels,https://doi.org/10.1109/fskd.2016.7603240,Najafi Yazdi et al. 2015,no,yes
+2015,AN APPROACH FOR MOVEMENT COORDINATION OF SWARMS OF UNMANNED AERIAL VEHICLES USING MOBILE NETWORKS,https://doi.org/10.17771/pucrio.acad.27092,Arkin et al. 2006,no,yes
+2015,An O(1) -approximation algorithm for the 2-dimensional geometric freeze-tag problem,https://doi.org/10.1016/j.ipl.2015.02.011,Arkin et al. 2003; Arkin et al. 2006,yes,no
+2015,Linear time constant factor approximation algorithm for the Euclidean ``Freeze-Tag`` robot awakening problem,https://openalex.org/W2196971675,Arkin et al. 2006,yes,yes
+2014,A PTAS for geometric 2-FTP,https://doi.org/10.1016/j.ipl.2014.06.017,Arkin et al. 2003; Arkin et al. 2006,no,no
+2014,DBF-MLT: NP-completeness of specialized voice service in networked virtual environment a peer-to-peer approach,https://doi.org/10.1109/iccitechn.2014.6997335,Arkin et al. 2002,no,yes
+2014,The Visibility Freeze-Tag Problem,https://openalex.org/W2266128818,Arkin et al. 2003; Arkin et al. 2006,yes,yes
+2011,A Simulated Annealing Approach for the Freeze-Tag Problem,https://doi.org/10.1109/retis.2011.6146847,Arkin et al. 2002; Arkin et al. 2003,yes,yes
+2011,Improving communication in networked systems using mobile robots,https://openalex.org/W1489017780,Arkin et al. 2002; Arkin et al. 2003,no,yes
+2010,Black Hole Search in Directed Graphs,https://doi.org/10.1007/978-3-642-11476-2_15,Arkin et al. 2002,no,no
+2010,Cooperative TSP,https://doi.org/10.1016/j.tcs.2010.04.016,Arkin et al. 2002; Arkin et al. 2003,no,no
+2010,DNA algorithm employing temperature gradient for Freeze-Tag Problem in swarm robotics,https://doi.org/10.1177/0142331210366684,Arkin et al. 2003,yes,yes
+2010,On Reducing Delays in P2P Live Streaming Systems,https://openalex.org/W2186648569,Arkin et al. 2006,no,yes
+2010,Periodic Data Retrieval Problem in Rings Containing a Malicious Host,https://doi.org/10.1007/978-3-642-13284-1_13,Arkin et al. 2002,no,no
+2009,An approximation algorithm for minimum-delay peer-to-peer streaming,https://doi.org/10.1109/p2p.2009.5284515,Arkin et al. 2006,no,yes
+2009,Minimizing movement,https://doi.org/10.1145/1541885.1541891,Arkin et al. 2003,no,yes
+2009,Probabilistic Network Formation through Coverage and Freeze-Tag,https://doi.org/10.1007/978-3-642-00312-7_1,Arkin et al. 2002,yes,no
+2009,Probabilistic network formation through coverage and freeze-tag,https://doi.org/10.1007/s11370-009-0051-x,Arkin et al. 2006,yes,no
+2008,Convergence of Autonomous Mobile Robots with Inaccurate Sensors and Movements,https://doi.org/10.1137/060665257,Arkin et al. 2006,no,yes
+2007,A Neighborhood Search Technique for the Freeze Tag Problem,https://doi.org/10.1007/978-0-387-48793-9_7,Arkin et al. 2002; Arkin et al. 2003,yes,no
+2007,Mobile Search for a Black Hole in an Anonymous Ring,https://doi.org/10.1007/s00453-006-1232-z,Arkin et al. 2002,no,no
+2007,The Wake‐Up Problem in MultiHop Radio Networks,https://doi.org/10.1137/s0097539704442726,Arkin et al. 2003,yes,yes
+2006,Black hole search in common interconnection networks,https://doi.org/10.1002/net.20095,Arkin et al. 2002,no,yes
+2006,Convergence of Autonomous Mobile Robots with Inaccurate Sensors and Movements: Extended Abstract,https://doi.org/10.1007/11672142_45,Arkin et al. 2002,no,no
+2006,Cooperative TSP,https://doi.org/10.1007/11841036_7,Arkin et al. 2002; Arkin et al. 2003,no,no
+2006,Fault-Tolerant Gathering Algorithms for Autonomous Mobile Robots,https://doi.org/10.1137/050645221,Arkin et al. 2002,no,yes
+2006,Randolph's Robot Game is NP-complete!,https://openalex.org/W2146458795,Arkin et al. 2006,no,yes
+2006,The Freeze-Tag Problem: How to Wake Up a Swarm of Robots,https://doi.org/10.1007/s00453-006-1206-1,Arkin et al. 2002; Arkin et al. 2003,yes,no
+2006,The Online Freeze-Tag Problem,https://doi.org/10.1007/11682462_53,Arkin et al. 2002; Arkin et al. 2003,yes,no
+2005,Distributed Coordination Algorithms for Mobile Robot Swarms: New Directions and Challenges,https://doi.org/10.1007/11603771_1,Arkin et al. 2002,no,no
+2004,Approximating the Degree-Bounded Minimum Diameter Spanning Tree Problem,https://doi.org/10.1007/s00453-004-1121-2,Arkin et al. 2002; Arkin et al. 2003,no,no
+2004,Collective Tree Exploration,https://doi.org/10.1007/978-3-540-24698-5_18,Arkin et al. 2002; Arkin et al. 2003,no,no
+2004,Fault-tolerant gathering algorithms for autonomous mobile robots,https://openalex.org/W2024735613,Arkin et al. 2002,no,yes
+2004,Improved Bounds for Optimal Black Hole Search with a Network Map,https://doi.org/10.1007/978-3-540-27796-5_11,Arkin et al. 2002,no,no
+2004,Multiple Agents RendezVous in a Ring in Spite of a Black Hole,https://doi.org/10.1007/978-3-540-27860-3_6,Arkin et al. 2002,no,no
+2004,Theoretical and Experimental Analysis of Heuristics for the “Freeze-Tag” Robot Awakening Problem,https://doi.org/10.1109/tro.2004.829439,Arkin et al. 2003; Arkin et al. 2006,yes,yes
+2003,Improved approximation algorithms for the freeze-tag problem,https://doi.org/10.1145/777412.777465,Arkin et al. 2002,yes,yes
+2003,Traveling salesmen in the presence of competition,https://doi.org/10.1016/j.tcs.2002.12.001,Arkin et al. 2002,no,no
+2002,Analysis of Heuristics for the Freeze-Tag Problem,https://doi.org/10.1007/3-540-45471-3_28,Arkin et al. 2002,yes,no
+2002,The freeze-tag problem: how to wake up a swarm of robots,https://openalex.org/W2081312892,Arkin et al. 2003,yes,yes

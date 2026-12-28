@@ -1,98 +1,115 @@
 # Four robots are the worst case: freeze-tag in convex position
 
-One robot is awake at the centre of a disk of radius 1, the others are asleep. A robot wakes another by driving to it,
-and from then on both can drive. This repository proves how long that takes when the sleeping robots stand in convex
-position, that is, when a rubber band stretched around them touches every one.
+![Four robots need time 3.83, sixteen are awake at 2.63](assets/freeze-tag.gif)
 
-**Theorem.** For every norm on the plane and every finite number of robots in convex position in the unit disk, all
-robots can be awake by time 1 + Λ, and no smaller deadline works for every placement. Λ is half the perimeter of the
-parallelogram with the longest perimeter inside the disk: 2√2 for ordinary distance, 4 for city-block distance. Four
-robots already need the full time; that part was known ([Theorem 3](https://arxiv.org/abs/2402.03258)).
+One robot is awake at the centre of a disk of radius 1, the others are asleep. A robot wakes another by driving to it, and
+from then on both can drive. How soon can all of them be awake?
 
-This settles the convex case of a [2024 conjecture](https://arxiv.org/abs/2402.03258) (Conjecture 6 there). As far as
-we know, that case was proved before only for ordinary, city-block and crane (maximum) distance; for other norms the
-known results cover up to 4 robots and every number from 900 on (for some norms from a smaller number on), and our own
-earlier work up to 9 robots on the unit circle. Robots inside the band are not covered, so the conjecture itself stays
-open.
+Four robots at the corners of a square need time 1 + 2√2, about 3.83. Bonichon, Casteigts, Gavoille and Hanusse
+[conjectured in 2024](https://arxiv.org/abs/2402.03258) that no number of robots needs more. They expect the same for every
+way of measuring distance, that is, for every norm. The time is then 1 + Λ, where Λ depends on the norm and lies between 2√2
+and 4.
 
-**Read the article: [PDF](paper/article.pdf) or [text](paper/article.md).** It starts with an example and ends with the
-full proof.
+This repository proves the conjecture for robots in convex position, that is, when a rubber band stretched around the
+sleeping robots touches every one. **In every norm, any number of such robots can be awake by time 1 + Λ.** Before, this was
+known for every number of robots only with ordinary, city-block and maximum distance. That four robots need the full time was
+known for every norm.
 
-![Four robots need 3.83, sixteen are awake at 2.63](paper/figures/figure1.png)
+The whole proof is in Lean 4. A literature search found no earlier proof for other norms. The paper has not been peer
+reviewed yet. Robots inside the band are not covered, so the full conjecture stays open.
 
-## How it works
+The paper is [paper/paper.pdf](paper/paper.pdf). It has 9 pages. The full proof is in the appendix, on the
+last three.
 
-1. Every robot is pushed out to the unit circle. No two robots come closer, so it is enough to plan for the circle.
-2. The length of the circle is compared with Λ. A driver can pass at least 0.425 of the circle in time Λ.
-3. For 17 robots or more, some five neighbours are close together. The first robot and the middle one of the five drive
-   round the circle, the other four help. Their six routes cover the whole circle.
-4. For 10 to 16 robots, we have 20 or more plans for each choice of the robot woken first. A certificate shows that they
-   cannot all fail.
-5. For 9 robots or fewer we use our [earlier proof](https://github.com/miroshnichenkoai/freeze-tag-nine), included here.
+## Check it yourself
+
+This takes a few seconds and needs only Python 3.12 or later:
+
+```
+python3 check/certificates.py 10 11 12 13 14 15 16
+python3 check/schedules.py 2026 60 4 5 8 10 12 16 17 30
+```
+
+The first script checks the largest calculation of the proof, the case of 10 to 16 robots, in whole numbers. It should accept
+all 126242 steps. The second one draws 60 random norms and placements for each listed size, finds a plan for each and
+measures it in exact fractions. Every plan should meet the deadline. The number 2026 is the random seed.
+
+To check the proof in Lean, install [elan](https://github.com/leanprover/elan) and run:
+
+```
+cd lean
+lake exe cache get
+LEAN_NUM_THREADS=8 lake build FreezeTag Challenge Solution
+lake env lean Axioms.lean
+```
+
+On a laptop with 14 cores and 30 GB of memory, limited to 8 cores and 27 GB, the build took 51 minutes. The largest file needs
+13 GB. If some files stop with code 137, they ran out of memory. Run the build again with `LEAN_NUM_THREADS=2`, and it
+continues from there.
+
+The last command should list only `propext`, `Classical.choice` and `Quot.sound`. To compare the proved statement with the one
+in `Challenge.lean` and check it with a second kernel, run `lake comparator --json`. It needs `nanoda_bin` on the path.
+
+## What is proved
+
+The statement is in [lean/Challenge.lean](lean/Challenge.lean), 15 lines of definitions and one theorem. Read that file
+first, because no tool checks that the definitions mean what this page says.
+
+| Theorem | Statement |
+|---|---|
+| `convex_position_sharp` | In every norm on the plane, 1 + Λ is the least time that is enough for every finite placement in convex position |
+
+The main steps of the proof are theorems too:
+
+| Theorem | Statement |
+|---|---|
+| `Disk.expand_to_sphere` | Robots in convex position can be pushed out to the unit circle so that no two come closer |
+| `Disk.perimeter_le_lambda_quadratic` | The unit circle has length at most 8 - (4 - Λ)² |
+| `boundary_form_le_nine` | Up to 9 robots on the circle are awake by 1 + Λ |
+| `Disk.sphere_ten_to_sixteen` | The same for 10 to 16 robots on the circle |
+| `Disk.convex_ge_seventeen` | The same for 17 or more robots in convex position |
+| `Disk.four_attain` | Some four robots on the circle need exactly 1 + Λ |
+
+All names start with `FreezeTag.`.
+
+## Files
 
 | File | Purpose |
 |---|---|
-| `paper/article.md`, `paper/article.pdf` | The article with the proof |
-| `paper/build.sh`, `paper/figures/` | Draws the figures and makes the PDF |
-| `lean/Challenge.lean` | The statement alone, without the proof. Read this file to see what is claimed |
-| `lean/FreezeTag/ConvexPosition.lean` | The final theorem `FreezeTag.convex_position_sharp` |
-| `lean/FreezeTag/DiskConvex.lean` | Step 1, pushing robots out to the circle |
-| `lean/FreezeTag/DiskPerimeter.lean` | Step 2, the length of the circle |
-| `lean/FreezeTag/DiskRelays.lean` | Step 3, 17 robots or more |
-| `lean/FreezeTag/Boundary/` | Step 4, 10 to 16 robots, with the certificates in `Certified/` |
-| `lean/FreezeTag/MainFull.lean` | Step 5, 9 robots or fewer |
+| `check/certificates.py` | Checks the certificates for 10 to 16 robots without Lean, standard library only |
+| `check/mutations.py` | Damages 6,978 steps and confirms that `certificates.py` rejects each: `python3 check/mutations.py 10 11 12 13 14 15 16` |
+| `check/schedules.py` | Finds plans for random norms and placements and measures them exactly |
+| `check/half_circle.py` | The exact counterexample to our first idea, Section 6 of the paper |
+| `lean/FreezeTag/ConvexPosition.lean` | The final theorem |
+| `lean/FreezeTag/DiskConvex.lean` | Pushing robots out to the circle |
+| `lean/FreezeTag/DiskPerimeter.lean` | The length of the circle |
+| `lean/FreezeTag/DiskRelays.lean` | 17 robots or more |
+| `lean/FreezeTag/Boundary/` | 10 to 16 robots. The 224 files in `Certified/` were written by programs |
+| `lean/FreezeTag/MainFull.lean` | 9 robots or fewer, the theorem of [freeze-tag-nine](https://github.com/miroshnichenkoai/freeze-tag-nine) with its proof |
 | `lean/FreezeTag/DiskSharp.lean` | Four robots need the full time |
-| `check/certificates.py` | Checks the certificates of step 4 without Lean |
-| `check/mutations.py` | Damages the certificates and confirms that `certificates.py` notices |
-| `check/schedules.py` | Finds plans for random norms and placements and measures them in exact fractions |
-| `check/half_circle.py` | The exact counterexample to our first idea (Section 6 of the article) |
-| `evidence/` | Output of every check named in the article; `statement.md` compares the Lean statement with the claim |
+| `evidence/` | Output of every check, and the list of papers searched |
+| `paper/` | Text, figures and the script that builds the PDF |
 
-## Check it in a minute
+## Reproducing the paper
 
-Python 3.12 or later, no packages.
-
-```bash
-python3 -I check/certificates.py 10 11 12 13 14 15 16
+```
+pip install -r paper/requirements.txt
+cd paper/figures && for f in figure1 figure2 figure3 figure4 animation; do python3 $f.py; done
+cd .. && python3 build.py
 ```
 
-```bash
-python3 -I check/schedules.py 2026 60 4 5 8 10 12 16 17 30
-```
+`build.py` needs `pandoc` and Google Chrome on macOS.
 
-```bash
-python3 check/half_circle.py
-```
+## Notes
 
-```bash
-python3 check/mutations.py 10 11 12 13 14 15 16
-```
+- Robots may also stand in the middle of a side of the band, all on one line, or several at one point.
+- For other norms the known results cover up to 4 robots and every number from 900 on. The number 900 is our calculation from
+  Proposition 15 of the 2024 paper.
+- The programs that searched for the certificates are not included. The proof does not depend on them.
 
-The arguments of `schedules.py` are the random seed, the number of placements for each size, and the sizes.
+## Credits
 
-## Build the proof
-
-Lean 4.37.0-rc1 and Mathlib v4.37.0-rc1, both pinned. The proof builds in about 51 minutes on a laptop with 14
-cores and 30 GB of memory, limited to 8 cores and 27 GB.
-
-```bash
-cd lean && lake exe cache get && LEAN_NUM_THREADS=8 lake build FreezeTag
-```
-
-The largest file needs 13 GB. If some files stop with code 137, they ran out of memory: run the build again with
-`LEAN_NUM_THREADS=2`, and it continues from there.
-
-```bash
-cd lean && lake env lean Axioms.lean
-```
-
-The second command must list only `propext`, `Classical.choice` and `Quot.sound`, the standard axioms of Lean.
-
-## Who made this
-
-Artem Miroshnichenko chose the problem, asked for a proof that covers any number of robots and that a machine can check,
-and directed the work. AI models from two companies, Claude and GPT, found and wrote the proof and the programs and
-checked each other's results. The search programs that proposed the certificates are not included; the certificates do
-not depend on them.
-
-MIT license.
+- **Artem Miroshnichenko** chose the problem, required a proof that a machine can check, asked for a proof that covers any
+  number of robots after the case of nine, and directed the work.
+- **GPT 6.3 Astra and Claude Opus** found the proof and wrote the Lean files and the programs. Each checked the other's
+  results.

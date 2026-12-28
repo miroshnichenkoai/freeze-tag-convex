@@ -1,0 +1,124 @@
+version: "v0.4"
+
+project:
+  name: "freeze-tag-convex"
+  description: >-
+    The convex case of a conjecture of Bonichon, Casteigts, Gavoille and Hanusse on the freeze-tag problem. In every
+    normed plane, any finite number of sleeping robots in convex position in the closed unit disk can be woken from
+    the centre by time 1 + Lambda, and this is the least time that is enough for every such placement.
+  authors:
+    - "Artem Miroshnichenko"
+  responsible_maintainers:
+    - "Artem Miroshnichenko"
+  license: "MIT"
+
+sources:
+  - title: "Freeze-Tag in L1 Has Wake-Up Time Five with Linear Complexity"
+    authors: ["Nicolas Bonichon", "Arnaud Casteigts", "Cyril Gavoille", "Nicolas Hanusse"]
+    id: "arXiv:2402.03258; DISC 2024, LIPIcs 319, 9, doi:10.4230/LIPIcs.DISC.2024.9"
+    type: "article"
+    location: "Conjecture 6 (the conjecture for every norm), Theorem 3 (four robots)"
+    relationship: "independently-proves"
+    note: >-
+      The conjecture is proved here only for robots in convex position. That four robots need the full time is
+      Theorem 3 of the paper, proved again in Lean along the same argument.
+    author_endorsement: "not-contacted"
+  - title: "Four robots are the worst case: freeze-tag in convex position (this repository, paper/paper.pdf)"
+    authors: ["Artem Miroshnichenko"]
+    type: "original-proof"
+    location: "Theorem 1 and the Appendix"
+    relationship: "formalizes"
+    author_endorsement: "participated"
+
+related_formalizations: []
+
+classification:
+  arxiv: ["cs.CG", "cs.DM", "cs.RO"]
+  msc2020: ["68U05", "52A21", "68V20"]
+
+status:
+  scope: "Complete for robots in convex position. Robots strictly inside the convex hull of the others are not covered."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "FreezeTag.convex_position_sharp"
+      file: "lean/FreezeTag/ConvexPosition.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["claude-opus-5-5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Up to nine robots on the unit circle in every norm, November 2026 (the earlier repository freeze-tag-nine),
+        and the first form of the step that pushes robots out to the circle.
+    - method: "agent"
+      models: ["gpt-6.2-astra", "gpt-6.3-astra"]
+      framework: "Codex"
+      tool_setup: >-
+        Lean proof for every number of robots in convex position, December 2026: pushing out to the circle, the length
+        of the circle, 17 or more robots, and the certificates for 10 to 16 robots. The search programs are untrusted
+        generators; Lean checks every certificate by kernel evaluation.
+    - method: "agent"
+      models: ["claude-opus-5-5", "claude-opus-5-6"]
+      framework: "Claude Code"
+      tool_setup: "Final form of the theorem, the checks in Python, the build and the paper, December 2026."
+      prompting_notes: "Problem, goals and acceptance checks set by Artem Miroshnichenko."
+    - method: "agent"
+      models: ["claude-fable-5-2"]
+      framework: "Claude Code"
+      tool_setup: "Independent review of the mathematics, the Lean statement and the text."
+    - method: "agent"
+      models: ["gpt-6.3-astra"]
+      framework: "Codex"
+      tool_setup: "Blind back-translation of the Lean statement, and a comparison with the source paper in a new session."
+
+fidelity:
+  divergences: >-
+    A plan is a binary tree with the first awake robot as the starting point 0. Its time is the length of the longest
+    branch. Several robots may sleep at one point. Convex position means that every robot is on the frontier of the
+    convex hull of all sleeping robots, so robots inside a side of the hull and robots on one line are allowed.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Fable 5.2 (mathematics of the paper, Lean statement, literature, text)"
+    - "GPT 6.3 Astra (blind reading of the statement in new sessions). It also wrote the proof for ten or more robots"
+  notes: "No human referee has checked the proof, the statement or the paper. The record is in evidence/README.md."
+
+alignment:
+  namespace: "FreezeTag"
+  statements:
+    - source: "Paper, Theorem 1"
+      lean: "FreezeTag.convex_position_sharp"
+      module: "lean/FreezeTag/ConvexPosition.lean"
+      status: "proved"
+    - source: "Paper, Appendix, Lemma 1"
+      lean: "FreezeTag.Disk.expand_to_sphere"
+      module: "lean/FreezeTag/DiskConvex.lean"
+      status: "proved"
+    - source: "Paper, Appendix, Lemma 2, bound on the length of the circle"
+      lean: "FreezeTag.Disk.perimeter_le_lambda_quadratic"
+      module: "lean/FreezeTag/DiskPerimeter.lean"
+      status: "proved"
+    - source: "Paper, Appendix, nine robots or fewer"
+      lean: "FreezeTag.boundary_form_le_nine"
+      module: "lean/FreezeTag/MainFull.lean"
+      status: "proved"
+    - source: "Paper, Appendix, ten to sixteen robots"
+      lean: "FreezeTag.Disk.sphere_ten_to_sixteen"
+      module: "lean/FreezeTag/DiskConvexAll.lean"
+      status: "proved"
+    - source: "Paper, Appendix, seventeen robots or more"
+      lean: "FreezeTag.Disk.convex_ge_seventeen"
+      module: "lean/FreezeTag/DiskRelays.lean"
+      status: "proved"
+    - source: "Bonichon et al. 2024, Theorem 3, lower bound"
+      lean: "FreezeTag.Disk.four_attain"
+      module: "lean/FreezeTag/DiskSharp.lean"
+      status: "proved"
