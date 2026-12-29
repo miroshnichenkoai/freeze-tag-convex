@@ -7,7 +7,7 @@ from matplotlib.patches import Circle
 from PIL import Image
 
 from figure1 import LIMIT, colors, oval, square
-from style import (AWAKE, DEADLINE, FAINT, FIRST, HELPER, INK, PANEL, RULE, SOFT, STARTING, WHITE, Spot, canvas, disk, new_figure,
+from style import (AWAKE, DEADLINE, FAINT, FIRST, HELPER, INK, PANEL, RULE, SOFT, STARTING, WHITE, Spot, band, canvas, disk, new_figure,
                    set_style, words)
 from wake import Trip, quickest, trips
 
@@ -40,6 +40,7 @@ def places(route: list[Trip], now: float) -> dict[int, Spot]:
 def draw_robots(ax: Axes, spots: list[Spot], route: list[Trip], now: float) -> None:
     tint = colors(route)
     ax.add_patch(Circle((0, 0), 1, facecolor=PANEL, edgecolor=RULE, linewidth=1.6, zorder=0))
+    band(ax, spots)
     awake = {trip.wakes for trip in route if trip.arrives <= now}
     asleep = [spot for robot, spot in enumerate(spots, start=1) if robot not in awake]
     left = [spot for robot, spot in enumerate(spots, start=1) if robot in awake]
@@ -85,7 +86,7 @@ def draw_frame(sides: list[tuple[str, str, list[Spot], list[Trip]]], now: float)
 def gif_palette() -> Image.Image:
     inks = [to_rgb(color) for color in dict.fromkeys((FIRST, STARTING, HELPER, SOFT, DEADLINE, AWAKE))]
     faded = [tuple(1 - (1 - part) * step / 16 for part in ink) for ink in inks for step in range(17)]
-    plain = [to_rgb(color) for color in (PANEL, RULE, FAINT)]
+    plain = [to_rgb(color) for color in (PANEL, RULE, FAINT, "#e4e9ec")]
     flat = [round(255 * part) for color in (*faded, *plain) for part in color]
     palette = Image.new("P", (1, 1))
     palette.putpalette(flat + [255] * (768 - len(flat)))
@@ -95,7 +96,7 @@ def gif_palette() -> Image.Image:
 def main() -> None:
     set_style()
     sides = [("Four robots need 3.83", "corners of a square on the circle", square(), route_of(square())),
-             ("Sixteen robots are awake at 2.63", "in convex position", oval(), route_of(oval()))]
+             ("Sixteen robots are awake at 2.63", "not on the circle, but all touch the dashed band", oval(), route_of(oval()))]
     palette = gif_palette()
     frames = [draw_frame(sides, step * LIMIT / STEPS).quantize(palette=palette, dither=Image.Dither.NONE) for step in range(STEPS + 1)]
     frames[0].save(OUTPUT, save_all=True, append_images=frames[1:], duration=[START_MS] + [STEP_MS] * (STEPS - 1) + [HOLD_MS], loop=0, optimize=True)

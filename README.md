@@ -10,8 +10,8 @@ of them can be awake by time 1 + Λ. The number Λ depends on the norm and lies 
 
 ![Four sleeping robots need time 3.83, sixteen are awake at 2.63](assets/freeze-tag.gif)
 
-The four robots on the left need all of the time. The sixteen on the right are awake at 2.63, because every robot that wakes up
-becomes a helper.
+The dashed line is the rubber band. The four robots on the left need all of the time. The sixteen on the right are awake at 2.63,
+because every robot that wakes up becomes a helper.
 
 In 2024 Bonichon, Casteigts, Gavoille and Hanusse [conjectured](https://arxiv.org/abs/2402.03258) the same for robots anywhere in
 the disk. In convex position it was known for any number of robots only with ordinary, city-block and maximum distance, and with

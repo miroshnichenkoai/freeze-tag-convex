@@ -4,7 +4,7 @@ from matplotlib.axes import Axes
 from matplotlib.figure import Figure
 from matplotlib.patches import Circle
 
-from style import (AWAKE, DEADLINE, FIRST, HELPER, INK, PANEL, RULE, SOFT, STARTING, WHITE, Spot, arrow, canvas, disk, dots,
+from style import (AWAKE, DEADLINE, FIRST, HELPER, INK, PANEL, RULE, SOFT, STARTING, WHITE, Spot, arrow, band, canvas, disk, dots,
                    halo_words, new_figure, panel, save, set_style, words)
 from wake import Trip, quickest, trips
 
@@ -38,6 +38,7 @@ def draw_side(fig: Figure, center: Spot, spots: list[Spot], title: str, note: st
     words(page, (center[0] - 260, 47), note, 12.5, SOFT, "normal", "left")
     ax = disk(fig, center, 148, 1.12)
     ax.add_patch(Circle((0, 0), 1, facecolor=PANEL, edgecolor=RULE, linewidth=1.6, zorder=0))
+    band(ax, spots)
     tree, _ = quickest(spots)
     route = trips(spots, tree, (0.0, 0.0), 0.0, 0)
     tint = colors(route)
@@ -73,7 +74,7 @@ def draw() -> None:
     fig = new_figure(WIDTH, HEIGHT)
     page = canvas(fig, WIDTH, HEIGHT)
     four = draw_side(fig, (280, 220), square(), "Four sleeping robots", "corners of a square on the circle")
-    many = draw_side(fig, (840, 220), oval(), "Sixteen sleeping robots", "in convex position, each one touches the band")
+    many = draw_side(fig, (840, 220), oval(), "Sixteen sleeping robots", "not on the circle, but all touch the dashed band")
     draw_key(page, 476, 186)
     panel(page, (20, 388, 1080, 96), WHITE, RULE, 1.4)
     draw_clock(page, 408, "4 robots", four)

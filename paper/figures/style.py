@@ -82,6 +82,10 @@ def region(ax: Axes, corners: list[Spot], fill: str, edge: str, width: float) ->
     ax.add_patch(Polygon(corners, closed=True, facecolor=fill, edgecolor=edge, linewidth=width, zorder=1))
 
 
+def band(ax: Axes, spots: list[Spot]) -> None:
+    ax.add_patch(Polygon(spots, closed=True, facecolor="#e4e9ec", edgecolor=SOFT, linewidth=1.4, linestyle=(0, (4, 3)), zorder=1))
+
+
 def dots(ax: Axes, spots: list[Spot], size: float, fill: str, edge: str) -> None:
     ax.scatter([s[0] for s in spots], [s[1] for s in spots], s=size, color=fill, edgecolors=edge, linewidths=1.6, zorder=6)
 
