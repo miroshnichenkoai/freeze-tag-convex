@@ -63,8 +63,8 @@ papers. In rounds 1, 2, 5, 6 and 10 one reader checked the mathematics and anoth
   gives 929. The README had left out that the build ran out of memory more than once. Both are corrected.
 - **Round 9, 28 December.** It checked the corrections of round 8 and the result of the comparator, and found no error. We
   made four sentences more exact afterwards.
-- **Round 10, 29 December.** Before it we rewrote the paper and the README in simpler words and redrew the figures. The reviewers
-  found no error in the mathematics and no changed number. The table of checks said that `schedules.py` looks for plans in exact
+- **Round 10, 29 December.** Before it we rewrote the paper and the README in simpler words and redrew the figures. One
+  of the two reviewers compared the new text with the old one. They found no error in the mathematics and no wrong number. The table of checks said that `schedules.py` looks for plans in exact
   fractions, but it only measures the found plan exactly. This is corrected.
 
 No human referee has checked the proof, the statement or the paper.
