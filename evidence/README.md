@@ -44,7 +44,7 @@ We did not search Google Scholar.
 
 Claude Fable 5.2 reviewed the repository in several rounds, each by fresh readers that had not seen the work before. They saw the
 repository and the source papers. In rounds 1, 2, 5, 6 and 10 one reader checked the mathematics and another one read the text for
-the first time. In rounds 3, 4, 7 to 9 and 11 one reader did both.
+the first time. In rounds 3, 4, 7 to 9, 11 and 12 one reader did both.
 
 - **Rounds 1 to 4, 27 December.** They found no error in the mathematics. Rounds 3 and 4 corrected a rounded sum, the
   statement of what was known for other norms, and the source of the number 900.
@@ -70,5 +70,8 @@ the first time. In rounds 3, 4, 7 to 9 and 11 one reader did both.
   only measures the found plan exactly. This is corrected.
 - **Round 11, 29 December.** The reader had the reports of round 10 and checked the corrections. It found no error in the paper or
   the main README, and one inexact sentence in this file, which is corrected.
+- **Round 12, 29 December.** Before it we made the wording plainer. The reader compared every changed sentence with the old one
+  and with the proof. No statement had become false. The word "helpers" had one definition and was used for two different groups
+  of robots. The paper now defines it separately for each plan.
 
 No human referee has checked the proof, the statement or the paper.

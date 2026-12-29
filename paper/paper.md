@@ -24,7 +24,7 @@ The proof is written in Lean 4 with its library Mathlib [10, 11]. A small progra
 
 **Four sleeping robots need 3.83.** The black dot in Figure 1 is the **central robot**, the one that is awake at the start. It reaches a corner at time 1. Now two robots can drive and three are asleep. Two robots cannot wake three with one trip each, so some robot wakes only after two more trips in a row. Every trip between corners is at least √2 long, the side of the square. So the last robot wakes at 1 + 2√2 or later, whatever the plan.
 
-**The sixteen robots of Figure 1 are awake at 2.63.** More robots need more trips, but every robot that wakes up can wake others. At time 1.41 six robots are driving. Four of them cross the disk and wake robots on the far side. For other convex placements our theorem guarantees 3.83.
+**The sixteen robots of Figure 1 are awake at 2.63.** More robots need more trips, but every robot that wakes up can wake others. At time 1.41 six robots are driving. Four of them cross the disk and wake robots on the far side. Theorem 1 guarantees 3.83 for all robots in convex position.
 
 **The middle sizes are the hardest to prove.** In a large group many robots soon drive at once, and in a group smaller than four there are few robots to wake. Our earlier work [6] settled up to 9 robots on the edge of the disk. The case of 10 to 16 robots needed a computer.
 
@@ -81,8 +81,8 @@ Both follow from Λ ≥ 2√2 and the bound L ≤ 8 - (4 - Λ)², which we prove
 
 *Figure 4. The starting robot is at the bottom, and L is the length of the circle. An arc has the colour of the robots that wake that part. The lower blue arc marks where the helpers sleep, and the grey arc marks the block of five.*
 
-- **10 to 16.** The central robot and the starting robot are the two **drivers**. They go round the circle in opposite directions and miss only a **far window**, 0.15 of the circle. Robots woken within L/8 of the starting robot are the **helpers**. These cross the disk to the far window.
-- **17 or more.** Some five neighbours stand close together, because the average gap is small. The middle one is the starting robot. The two drivers wake the other four on the way, and these four helpers cross the disk. Together the six routes cover the whole circle.
+- **10 to 16.** The central robot and the starting robot are the two **drivers**. They go round the circle in opposite directions and miss only a **far window**, 0.15 of the circle. Here the **helpers** are the robots woken within L/8 of the starting robot. They cross the disk to the far window.
+- **17 or more.** Some five neighbours stand close together, because the average gap is small. The middle one is the starting robot. The two drivers wake the other four on the way. Here these four are the helpers, and they cross the disk. Together the six routes cover the circle.
 
 **The plan for 10 to 16 robots can be late for some starting robots.** A plan is **late** if some robot wakes after the deadline. So we consider every robot as the starting robot, with 20 or more variants of the plan for each. For 13 to 16 robots we add the plan for 17 or more, and for 14 robots two more plans. These plans are never all late.
 
@@ -210,7 +210,7 @@ Take unit vectors x, y whose determinant is largest, and write points as ax + by
 
 The distance from b grows as a point moves along the circle from b to -b. So ‖c - b‖ ≤ ‖-a - b‖, and the sum is at most ‖a - b‖ + ‖a + b‖ ≤ Λ. ∎
 
-**Nine robots or fewer (`MainFull.lean`).** This is the theorem of our earlier repository [6]. Its Lean proof is included here.
+**Nine robots or fewer (`MainFull.lean`).** This is the theorem of our earlier repository [6], with its Lean proof.
 
 **Seventeen robots or more (`DiskRelays.lean`).** Number the n robots around the circle and let d(i) be the distance, in the norm, from robot i to the next. The d(i) add up to at most L. For five neighbours i, ..., i + 4 put S(i) = d(i) + 2d(i + 1) + 2d(i + 2) + d(i + 3). The S(i) add up to at most 6L, so some S(i) is at most 6L/n.
 
@@ -225,13 +225,13 @@ By Lemma 2 the left side of the first condition is at most (1 + 6/17)(8 - 4√2)
 1. *One side is late.* On one side the nearest robot is u units away, and the far window holds two robots of that side whose distances from the start differ by s, with u + s > 1,995, which is 0.11875 of the circle. Otherwise the nearest robot crosses to the first of them and follows the circle. If the window holds only one robot of that side, the nearest robot reaches it in time by Lemma 3. If the side is empty before the window, the driver crosses to the window itself. (`Sweep.lean`, `Sides.lean`)
 2. *Too few helpers.* The far window holds more robots than there are within 2,100 units of the start. Otherwise a helper crosses to each robot of the window. (`Windows.lean`, `Counts.lean`)
 3. *Splitting is late.* For every robot in the far window, at distance v from the point opposite the start, and for the nearest robot on either side, at distance u from the start, we have u + v > 735. Otherwise the nearest robot crosses to it and the two share the window. (`Windows.lean`, `Counts.lean`)
-4. *For 13 to 16 robots, no five are close.* For every five neighbours the sum S(i), measured along the circle, is more than 5,936 units. Otherwise the plan for seventeen robots works. (`RelayObstruction.lean`)
+4. *For 13 to 16 robots, no five are close.* For every five neighbours the sum S(i), measured along the circle, is more than 5,936 units. Otherwise the plan for 17 robots works. (`RelayObstruction.lean`)
 
 For 14 robots two more plans are late, whatever the starting robot (`Pairs.lean`, `Shortcuts.lean`):
 
 - *Seven pairs.* Split the circle into seven pairs of neighbours, in either of the two ways. Then the gaps inside the pairs add up to more than 2,400 units, or one of them is more than 672, or some pair together with the gap after it is longer than 2,800.
-- *A shortcut.* For some robot, the gap after it is more than 2,100 units, or the next five gaps add up to more than 7,140, or the next four plus the first one again to more than 7,000, or the next six to more than 8,400.
+- *A shortcut.* For some robot the next gap is more than 2,100, or the next five add up to more than 7,140, or the next four plus the first one again to more than 7,000, or the next six to more than 8,400.
 
-In conditions 1 and 3 the plans are late only above 2,100 and 840 units. We use limits 105 units lower, and in the shortcut 7,000 instead of 7,140, so the certificates prove more than needed. All conditions are linear inequalities in the positions. The certificates of Section 4 show that they contradict each other for every n from 10 to 16. ∎
+In conditions 1 and 3 the plans are late only above 2,100 and 840 units. We use limits 105 units lower, and in the shortcut 7,000 instead of 7,140, so the certificates prove more than needed. All conditions are linear inequalities. The certificates of Section 4 show that they contradict each other for every n from 10 to 16. ∎
 
 **No smaller time is enough (`DiskSharp.lean`).** Take u, v on the circle with ‖u + v‖ + ‖u - v‖ = Λ and put robots at u, -u, v, -v. The first one wakes at time 1. Two drivers share the other three, so some branch continues with two trips, from a to b to c, between different robots. If a and c are opposite, the trips add up to exactly Λ. Otherwise one of the trips joins opposite robots and has length 2. The other has length ‖u - v‖ or ‖u + v‖, and since the remaining one of these two numbers is at most 2, the sum is again at least Λ. This is the argument of [1, Theorem 3], which we checked in Lean. ∎

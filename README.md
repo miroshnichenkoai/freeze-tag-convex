@@ -21,7 +21,7 @@ every norm four robots can need all of 1 + Λ.
 The whole proof is in Lean 4. A small program, the kernel, checks every step, and a second, separate kernel accepts it too. The
 paper has not been peer reviewed yet. Robots inside the band are not covered, so the full conjecture stays open.
 
-The paper is [paper/paper.pdf](paper/paper.pdf). It has 10 pages. The full proof is in the appendix, which starts on page 8.
+The paper is [paper/paper.pdf](paper/paper.pdf). It has 9 pages. The full proof is in the appendix, which starts on page 8.
 
 ## Check it yourself
 
