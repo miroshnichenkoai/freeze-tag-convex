@@ -26,3 +26,4 @@ td code { font-size: 7.5pt; }
 .formula { white-space: nowrap; }
 p:has(> strong:first-child + em:last-child) { break-after: avoid; }
 p:has(+ pre) { break-after: avoid; }
+p:has(+ ul), p:has(+ ol) { break-after: avoid; }

@@ -6,8 +6,8 @@ Two GPT 6.3 Astra sessions read `lean/Challenge.lean` on 27 December 2026.
   the theorem says. Its text is below without changes. The names there: `spreadConst` is `bigLambda`, `BTree` is `WTree`,
   `labels` is `points`, `weight` is `span`, `Admissible` is `ConvexDeadline`.
 - **Second reader.** It compared the Lean file, the text of the first reader and the 2024 paper by Bonichon, Casteigts,
-  Gavoille and Hanusse. Its verdict was PASS. It answered in Russian; the table is a shortened translation, and its
-  quotations from the paper are left out.
+  Gavoille and Hanusse. Its verdict was PASS. It answered in Russian. The table is a shortened translation, without
+  its quotations from the paper.
 
 Neither reader judged whether the theorem is true. That is the job of Lean.
 
@@ -24,15 +24,15 @@ Neither reader judged whether the theorem is true. That is the job of Lean.
 | `frontier` | The boundary of the convex hull of the sleeping robots. Points inside a side count, and so do all points of a hull that is a segment or a point. Points strictly inside are excluded |
 | `IsLeast` | 1 + Λ is a deadline for every number of robots, and every other such deadline is at least as large |
 
-The first reader's text differs from the paper in one word only: its root is the first sleeping robot, and the root in the
+The first reader's text differs from the paper in one word only. Its root is the first sleeping robot, and the root in the
 paper is the robot that is awake.
 
 What a reader of the paper should know, according to the second reader:
 
-- this is a restricted version of Conjecture 6 of the paper, not the conjecture itself;
-- convex position here means that every robot is on the boundary of the hull, not that it is a corner;
-- `IsLeast` says that no smaller deadline works, and does not say by itself that one placement needs the full time. The
-  four robots of the lower bound do.
+- This is a restricted version of Conjecture 6 of the paper, not the conjecture itself.
+- Convex position here means that every robot is on the boundary of the hull, not that it is a corner.
+- `IsLeast` says that no smaller deadline works. It does not say by itself that one placement needs all of 1 + Λ. The four
+  robots of the lower bound do.
 
 ## First reader
 

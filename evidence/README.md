@@ -17,7 +17,7 @@ folder `lean/` has not changed since.
 | `literature.csv` | The 62 papers in OpenAlex that cite ten key papers of the area | |
 
 The comparator ran for 8 hours 49 minutes, from 23:09 on 27 December to 07:58 on 28 December UTC. It used the files that we had
-already built. If you do not trust them, run it in a fresh clone. We removed 1 MB of style warnings from its report and nothing
+built before. If you do not trust them, run it in a fresh clone. We removed 1 MB of style warnings from its report and nothing
 else.
 
 GPT 6.3 Astra also wrote the proof for ten or more robots, so its reading of the statement is not independent of the author
@@ -50,8 +50,9 @@ the first time. In rounds 3, 4, 7 to 9 and 11 one reader did both.
   statement of what was known for other norms, and the source of the number 900.
 - **What the reviews missed.** The file with the final theorem did not compile. The readers had read the Lean files but not
   built them. The build found it on 27 December. Two lines were corrected, and the statement did not change.
-- **Round 5, 28 December.** It found no error in the mathematics, but two missing credits. It was already known that in every
-  norm four robots can need all of 1 + Λ, and pushing robots out to the circle was known for ordinary distance. Both are now credited.
+- **Round 5, 28 December.** It found no error in the mathematics, but two missing credits. It was known that in every norm
+  four robots can need all of 1 + Λ, and pushing robots out to the circle was known for ordinary distance. The paper now credits
+  both.
 - **Round 6, 28 December.** It found no error in the mathematics, the statement or the credits. The ten papers of the search were
   not named, and this file now names them. The first-time reader asked for one step of a certificate in full, and Section 4 now
   has one.

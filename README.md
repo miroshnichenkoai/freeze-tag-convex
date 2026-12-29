@@ -3,26 +3,25 @@
 One robot is awake at the centre of a disk of radius 1. The others sleep somewhere in the disk. A robot wakes another by driving
 to it at speed 1, and from then on both can drive. How soon can all of them be awake?
 
-**Four robots are the worst case when a rubber band stretched around the sleeping robots touches every one of them.** Such robots
-are in **convex position**. This repository proves that in every **norm**, that is, for every way of measuring distance, any number
-of them can be awake by time 1 + Λ. The number Λ depends on the norm and lies between 2√2 and 4. With ordinary distance the time is
-1 + 2√2, about 3.83.
+**Four robots are the worst case when a rubber band stretched around the sleeping robots touches every one of them.** Such
+robots are in **convex position**. This repository proves that in every **norm**, that is, for every way of measuring distance,
+any number of them can be awake by time 1 + Λ. The number Λ depends on the norm and lies between 2√2 and 4. With ordinary
+distance the time is 1 + 2√2, about 3.83.
 
 ![Four sleeping robots need time 3.83, sixteen are awake at 2.63](assets/freeze-tag.gif)
 
 The dashed line is the rubber band. The four robots on the left need all of the time. The sixteen on the right are awake at 2.63,
-because every robot that wakes up becomes a helper.
+because every robot that wakes up can wake others.
 
 In 2024 Bonichon, Casteigts, Gavoille and Hanusse [conjectured](https://arxiv.org/abs/2402.03258) the same for robots anywhere in
 the disk. In convex position it was known for any number of robots only with ordinary, city-block and maximum distance, and with
-norms that a linear map turns into one of them. A literature search found no earlier proof for other norms. It was already known
-that in every norm four robots can need all of 1 + Λ.
+norms that a linear map turns into one of them. A literature search found no earlier proof for other norms. It was known that in
+every norm four robots can need all of 1 + Λ.
 
 The whole proof is in Lean 4. A small program, the kernel, checks every step, and a second, separate kernel accepts it too. The
 paper has not been peer reviewed yet. Robots inside the band are not covered, so the full conjecture stays open.
 
-The paper is [paper/paper.pdf](paper/paper.pdf). It has 10 pages. The full proof is in the appendix, which starts
-on page 8.
+The paper is [paper/paper.pdf](paper/paper.pdf). It has 10 pages. The full proof is in the appendix, which starts on page 8.
 
 ## Check it yourself
 
@@ -94,15 +93,15 @@ The full names begin with `FreezeTag`, for example `FreezeTag.convex_position_sh
 
 | File | Purpose |
 |---|---|
-| `check/certificates.py` | Checks the certificates for 10 to 16 robots without Lean, standard library only |
+| `check/certificates.py` | Checks the certificates for 10 to 16 robots without Lean, with the standard library only |
 | `check/mutations.py` | Damages 6,978 steps and confirms that `certificates.py` rejects each: `python3 check/mutations.py 10 11 12 13 14 15 16` |
 | `check/schedules.py` | Finds plans for random norms and placements and measures them exactly |
-| `check/half_circle.py` | The exact counterexample to our first idea, Section 6 of the paper |
+| `check/half_circle.py` | The exact counterexample to our first idea, described in Section 6 of the paper |
 | `lean/FreezeTag/ConvexPosition.lean` | The final theorem |
 | `lean/FreezeTag/DiskConvex.lean` | Pushing robots out to the circle |
 | `lean/FreezeTag/DiskPerimeter.lean` | The length of the circle |
 | `lean/FreezeTag/DiskRelays.lean` | 17 robots or more |
-| `lean/FreezeTag/Boundary/` | 10 to 16 robots. The 224 files in `Certified/` were written by programs |
+| `lean/FreezeTag/Boundary/` | 10 to 16 robots. Programs wrote the 224 files in `Certified/` |
 | `lean/FreezeTag/MainFull.lean` | 9 robots or fewer, the theorem of [freeze-tag-nine](https://github.com/miroshnichenkoai/freeze-tag-nine) with its proof |
 | `lean/FreezeTag/DiskSharp.lean` | Some four robots need all of 1 + Λ |
 | `evidence/` | Output of every check, and the list of papers searched |
