@@ -42,9 +42,9 @@ We did not search Google Scholar.
 
 ## Reviews
 
-Claude Fable 5.2 reviewed the repository in several rounds, each by fresh readers that saw only the repository and the source
-papers. In rounds 1, 2, 5, 6 and 10 one reader checked the mathematics and another one read the text for the first time. In rounds
-3, 4 and 7 to 9 one reader did both.
+Claude Fable 5.2 reviewed the repository in several rounds, each by fresh readers that had not seen the work before. They saw the
+repository and the source papers. In rounds 1, 2, 5, 6 and 10 one reader checked the mathematics and another one read the text for
+the first time. In rounds 3, 4, 7 to 9 and 11 one reader did both.
 
 - **Rounds 1 to 4, 27 December.** They found no error in the mathematics. Rounds 3 and 4 corrected a rounded sum, the
   statement of what was known for other norms, and the source of the number 900.
@@ -63,8 +63,11 @@ papers. In rounds 1, 2, 5, 6 and 10 one reader checked the mathematics and anoth
   gives 929. The README had left out that the build ran out of memory more than once. Both are corrected.
 - **Round 9, 28 December.** It checked the corrections of round 8 and the result of the comparator, and found no error. We
   made four sentences more exact afterwards.
-- **Round 10, 29 December.** Before it we rewrote the paper and the README in simpler words and redrew the figures. One
-  of the two reviewers compared the new text with the old one. They found no error in the mathematics and no wrong number. The table of checks said that `schedules.py` looks for plans in exact
-  fractions, but it only measures the found plan exactly. This is corrected.
+- **Round 10, 29 December.** Before it we rewrote the paper and the README in simpler words and redrew the figures. One reader
+  compared the new text with the old one, and the other one also had a published paper as a model of style. They found no error in
+  the mathematics and no wrong number. The table of checks said that `schedules.py` looks for plans in exact fractions, but it
+  only measures the found plan exactly. This is corrected.
+- **Round 11, 29 December.** The reader had the reports of round 10 and checked the corrections. It found no error in the paper or
+  the main README, and one inexact sentence in this file, which is corrected.
 
 No human referee has checked the proof, the statement or the paper.
