@@ -14,7 +14,7 @@ The 1 is a first trip from the centre to the edge of the disk, and Λ stands for
 
 In 2024 Bonichon, Casteigts, Gavoille and Hanusse conjectured the same for robots anywhere in the disk [1]. In convex position it was known for any number of robots only with ordinary, city-block and maximum distance, and with norms that a linear map turns into one of them. To our knowledge the result for all other norms is new.
 
-The proof is written in Lean 4 with its library Mathlib [10, 11]. A small program, the kernel, checks every step, and a second, separate kernel accepts it too. The largest part, the case of 10 to 16 robots, is a calculation that our Python program checks without Lean. No human referee has checked the proof yet. Robots inside the band are not covered, so the full conjecture stays open.
+The proof is written in Lean 4 with its library Mathlib [10, 11]. A small program, the kernel, checks every step, and a second, separate kernel accepts it too. The largest part, the case of 10 to 16 robots, is a calculation that our separate Python program checks too. No human referee has checked the proof yet. Robots inside the band are not covered, so the full conjecture stays open.
 
 ## 1. Four robots can need more time than sixteen
 
@@ -32,19 +32,19 @@ The proof is written in Lean 4 with its library Mathlib [10, 11]. A small progra
 
 **Norms.** A norm is a rule that gives the length of every move. Its unit disk is the set of points at distance at most 1 from the centre. It can be any convex shape symmetric about the centre.
 
-With **city-block distance** robots move along a street grid, and the disk is a diamond. **Maximum distance** describes a crane with two motors that moves sideways and forward at once. A trip takes as long as its longer part, and the disk is a square.
+With **city-block distance** robots move along a street grid, and the disk is a diamond. **Maximum distance** describes a crane with two motors that moves sideways and forward at once. A trip takes as long as its longer part, and the disk is a square. The disk can also be a hexagon, as in the middle of Figure 2.
 
 **The number Λ.** Among all parallelograms inside the disk take the one with the longest perimeter, measured in the same norm. Λ is half of that perimeter, which is the length of two neighbouring sides. We call the time 1 + Λ the **deadline**.
 
 ![Figure 2](figures/figure2.png)
 
-*Figure 2. The gold parallelogram has the longest perimeter. Robots at its corners need exactly 1 + Λ.*
+*Figure 2. The gold parallelogram has the longest perimeter. Robots at its corners need 1 + Λ.*
 
 **Theorem 1.** Let finitely many robots sleep in convex position in the unit disk of a norm on the plane. All of them can be awake by time 1 + Λ, and for some placements of four robots no smaller time is enough.
 
 The new part is that 1 + Λ is always enough. It was already known that in every norm four robots can need all of it [1, Theorem 3]. If the sides of the parallelogram differ in length, this takes one more step than in Section 1. The step is at the end of the Appendix.
 
-A robot may also touch the band between two corners. All robots may lie on one line, and several may share one point.
+A robot may also lie on a straight part of the band, between two of its corners. All robots may lie on one line, and several may share one point.
 
 *Table 1. Where it is known that time 1 + Λ is enough.*
 
@@ -71,7 +71,7 @@ The push must not make any distance shorter. Then any plan for the new positions
 **Step 2. See how far a robot gets before the deadline.** The **starting robot** is the sleeping robot that is woken first. It wakes at time 1, so time Λ is left. Let L be the length of the circle in its own norm. It is 2π for ordinary and 8 for city-block distance. Two facts hold for every norm.
 
 - A robot that follows the circle for time Λ passes at least 0.425 of it.
-- Crossing the disk takes at most time 2. A robot woken within L/8 of the starting robot, measured along the circle, still has that much time.
+- Crossing the disk takes at most time 2. A robot woken within L/8 of the starting robot, measured along the circle, still has time 2 left.
 
 Both follow from Λ ≥ 2√2 and the bound L ≤ 8 - (4 - Λ)², which we prove (Appendix, Lemma 2).
 
@@ -79,7 +79,7 @@ Both follow from Λ ≥ 2√2 and the bound L ≤ 8 - (4 - Λ)², which we prove
 
 ![Figure 4](figures/figure4.png)
 
-*Figure 4. The starting robot is at the bottom, and L is the length of the circle. An arc has the colour of the robots that wake that part. The lower blue arc marks the robots woken early.*
+*Figure 4. The starting robot is at the bottom, and L is the length of the circle. An arc has the colour of the robots that wake that part. The lower blue arc marks the robots woken early, and the grey arc the block of five.*
 
 - **10 to 16.** The central robot and the starting robot are the two **drivers**. They go round the circle in opposite directions and miss only a **far window**, 0.15 of the circle. Robots woken early, within L/8 of the starting robot, cross the disk to it.
 - **17 or more.** Some five neighbours stand close together, because the average gap is small. The middle one is the starting robot. The two drivers wake the other four on the way, and those four cross the disk. Together the six routes are long enough to cover the whole circle.
@@ -92,15 +92,20 @@ Both follow from Λ ≥ 2√2 and the bound L ≤ 8 - (4 - Λ)², which we prove
 
 **One contradiction in full, for 10 robots.** Number the robots 0 to 9 round the circle and measure along it in parts of its length.
 
-Let robot 0 start. One way to be late is that robots 4 and 5 are both in the far window. In this plan robot 1, the nearest one, crosses to robot 4 and goes on to robot 5. The way needs two things. The stretch from 0 to 5 is at most half of the circle, and the gaps from 0 to 1 and from 4 to 5 add up to more than 0.11875.
+Let robot 0 start. One way to be late is that robots 4 and 5 are both in the far window. In this plan robot 1, the nearest one, crosses to robot 4 and goes on to robot 5. This way to be late needs two things. The stretch from 0 to 5 is at most half of the circle, and the gaps from 0 to 1 and from 4 to 5 add up to more than 0.11875 of it.
 
 Now let robot 4 start. One way to be late is that robot 1 and another robot are in the far window, both on the side of robot 5. The stretch from 4 through 5 to 1 is then at most half of the circle, so the stretch from 1 to 4 is at least half.
 
-But the stretch from 1 to 4 is a part of the stretch from 0 to 5. If the part is at least half and the whole at most half, the two gaps add up to 0, not to more than 0.11875. So the two ways never happen together. (Both are condition 1 of the Appendix.)
+But the stretch from 1 to 4 is a part of the stretch from 0 to 5. If the part is at least half and the whole at most half, nothing is left for the gaps from 0 to 1 and from 4 to 5. They add up to 0, not to more than 0.11875. So the two ways never happen together. (Both are condition 1 of the Appendix.)
 
-**The evidence is a certificate, a long sequence of small steps.** There are four kinds of steps. The first says that one of the ways in a list must hold. The second says that a way contains a certain inequality. The third says that certain inequalities cannot hold together, because a weighted sum of them is impossible. The fourth combines earlier steps. The last step is a contradiction.
+**The evidence is a certificate, a long sequence of small steps.** Each step is a statement of one of four kinds.
 
-For 10 robots there are 20 plans for each of the 10 starting robots. This gives 200 lists, and one more only fixes the numbering of the robots.
+- One of the ways in a list must hold.
+- A way contains a certain inequality.
+- Certain inequalities cannot hold together, because a weighted sum of them is impossible.
+- A new statement follows from earlier steps. The last one is a contradiction.
+
+For 10 robots there are 20 variants of the plan for each of the 10 starting robots. This gives 200 lists, and one more only fixes the numbering of the robots.
 
 *Table 2. The certificates. The number of steps also depends on how the search went.*
 
@@ -134,11 +139,11 @@ Here `V` is a space with any norm, `hdim` says that it is a plane, and `bigLambd
 |`leanchecker` sends every file through Lean's kernel again|all 1,022 files passed|
 |`certificates.py` checks the certificates in whole numbers and shares no code with Lean|all 126,242 steps accepted|
 |`mutations.py` makes one change in each of 6,978 randomly chosen steps|all 6,978 rejected|
-|`schedules.py` looks for plans in exact fractions, for random norms with Λ from 2.8285 to 4 and 28 different numbers of robots from 1 to 60, in convex position|a plan in time for all 42,000 placements|
+|`schedules.py` finds a plan and measures it in exact fractions, for random norms with Λ from 2.8285 to 4 and 28 different numbers of robots from 1 to 60, in convex position|a plan in time for all 42,000 placements|
 |`schedules.py` tries every plan for the four robots of Figure 2, in 1,500 random norms|the best plan takes exactly 1 + Λ|
 |GPT 6.3 Astra translates the Lean statement back to English without seeing this text, and a second session compares it with the conjecture in [1]|no difference, apart from convex position|
 
-GPT 6.3 Astra also wrote part of the proof, so its check is not independent. The output of every check is in `evidence/`.
+GPT 6.3 Astra is also one of the models that found the proof, so its check is not independent. The output of every check is in `evidence/`.
 
 ## 6. Ideas that failed
 
@@ -185,7 +190,7 @@ The problem is from Arkin et al. [4]. The conjecture is from Bonichon et al. [1]
 
 This part is for mathematicians. The text before it is complete without it.
 
-Each step names the Lean file that contains it. ‖·‖ is the norm, *K* its unit disk, and the *circle* is the boundary of *K*. A plan is a tree: each robot, once reached, starts at most two further branches. Its time is the length of the longest branch. By the triangle inequality, waiting and detours never help.
+Each step names the Lean file that contains it. ‖·‖ is the norm, *K* its unit disk, and the *circle* is the boundary of *K*. A plan is a tree in which each robot, once reached, starts at most two further branches. Its time is the length of the longest branch. By the triangle inequality, waiting and detours never help.
 
 **Lemma 1 (push out, `DiskConvex.lean`).** *Let P be a finite set in K in convex position. Each p in P can be moved to a point p' of the circle so that ‖p' - q'‖ ≥ ‖p - q‖ for all p, q.*
 
@@ -195,9 +200,9 @@ Take p ≠ q, and let u = p - q. Let g be the function fixed for the line throug
 
 The first trip does not get shorter either, since ‖p'‖ = 1 ≥ ‖p‖. Robots that sleep at one point wake together. So it is enough to wake robots on the circle.
 
-**Lemma 2 (length of the circle, `DiskPerimeter.lean`; bounds on Λ in `Circle.lean`, last two bounds in `Boundary/Cycle.lean`).** *2√2 ≤ Λ ≤ 4 and L ≤ 8 - (4 - Λ)². Hence L ≤ (8 - 4√2)Λ, 17L/40 ≤ Λ and L/8 + 2 ≤ Λ.*
+**Lemma 2 (length of the circle, `DiskPerimeter.lean`, with the bounds on Λ in `Circle.lean` and the last two bounds in `Boundary/Cycle.lean`).** *2√2 ≤ Λ ≤ 4 and L ≤ 8 - (4 - Λ)². Hence L ≤ (8 - 4√2)Λ, 17L/40 ≤ Λ and L/8 + 2 ≤ Λ.*
 
-Λ is the maximum of ‖u + v‖ + ‖u - v‖ over u, v in K, so Λ ≤ 4. Every normed plane has unit vectors with ‖u + v‖ and ‖u - v‖ both at least √2 ([5]; proved in `GaoLau.lean`), so Λ ≥ 2√2.
+Λ is the maximum of ‖u + v‖ + ‖u - v‖ over u, v in K, so Λ ≤ 4. Every normed plane has unit vectors with ‖u + v‖ and ‖u - v‖ both at least √2 ([5], proved in `GaoLau.lean`), so Λ ≥ 2√2.
 
 Take unit vectors x, y whose determinant is largest, and write points as ax + by. Because the determinant is largest, every point of K satisfies |a| ≤ 1, |b| ≤ 1, |a + b| ≤ m and |a - b| ≤ M, where m = ‖x - y‖ and M = ‖x + y‖. So K lies in an octagon. A convex curve is not longer than a convex curve around it, which gives L ≤ 2(2(m + M - 2) + m(2 - m) + M(2 - M)) ≤ 8 - (4 - m - M)². Since m + M ≤ Λ ≤ 4, the first claim follows. Adding (Λ - 2√2)² ≥ 0 to the right side gives L ≤ (8 - 4√2)Λ. Since 17(8 - 4√2)/40 < 1, also 17L/40 ≤ Λ. Finally, L/8 ≤ 1 - (4 - Λ)²/8, and the right side is at most Λ - 2 because Λ² ≥ 8. ∎
 
@@ -219,7 +224,7 @@ By Lemma 2 the left side of the first condition is at most (1 + 6/17)(8 - 4√2)
 
 1. *One side is late.* On one side the nearest robot is u units away, and the far window holds two robots of that side whose distances from the start differ by s, with u + s > 1,995, which is 0.11875 of the circle. Otherwise the nearest robot crosses to the first of them and follows the circle. If the window holds only one robot of that side, the nearest robot reaches it in time by Lemma 3. If the side is empty before the window, the driver crosses to the window itself. (`Sweep.lean`, `Sides.lean`)
 2. *Helpers run out.* The far window holds more robots than there are within 2,100 units of the start. Otherwise each takes one. (`Windows.lean`, `Counts.lean`)
-3. *Splitting is late.* For every robot in the far window, at distance v from the point opposite the start, and for the nearest robot on either side, at distance u from the start: u + v > 735. Otherwise the nearest robot crosses to it and the two share the window. (`Windows.lean`, `Counts.lean`)
+3. *Splitting is late.* For every robot in the far window, at distance v from the point opposite the start, and for the nearest robot on either side, at distance u from the start, we have u + v > 735. Otherwise the nearest robot crosses to it and the two share the window. (`Windows.lean`, `Counts.lean`)
 4. *For 13 to 16 robots, no five are close.* For every five neighbours the sum S(i), measured along the circle, is more than 5,936 units. Otherwise the plan for seventeen robots works. (`RelayObstruction.lean`)
 
 For 14 robots two more plans are late, whatever the starting robot (`Pairs.lean`, `Shortcuts.lean`):
@@ -229,4 +234,4 @@ For 14 robots two more plans are late, whatever the starting robot (`Pairs.lean`
 
 In conditions 1 and 3 the plans are late only above 2,100 and 840 units. We use limits 105 units lower, and in the shortcut 7,000 instead of 7,140, so the certificates prove slightly more than needed. All conditions are linear inequalities in the positions. The certificates of Section 4 show that they contradict each other for every n from 10 to 16. ∎
 
-**No smaller time is enough (`DiskSharp.lean`).** Take u, v on the circle with ‖u + v‖ + ‖u - v‖ = Λ and put robots at u, -u, v, -v. The first one wakes at time 1. Two drivers share the other three, so some branch continues with two trips, from a to b to c, between different robots. If a and c are opposite, the trips add up to exactly Λ. Otherwise one of the trips joins opposite robots and has length 2. The other has length ‖u - v‖ or ‖u + v‖, and since the remaining one of these two numbers is at most 2, the sum is again at least Λ. This is the argument of [1, Theorem 3]; we checked it in Lean. ∎
+**No smaller time is enough (`DiskSharp.lean`).** Take u, v on the circle with ‖u + v‖ + ‖u - v‖ = Λ and put robots at u, -u, v, -v. The first one wakes at time 1. Two drivers share the other three, so some branch continues with two trips, from a to b to c, between different robots. If a and c are opposite, the trips add up to exactly Λ. Otherwise one of the trips joins opposite robots and has length 2. The other has length ‖u - v‖ or ‖u + v‖, and since the remaining one of these two numbers is at most 2, the sum is again at least Λ. This is the argument of [1, Theorem 3], which we checked in Lean. ∎

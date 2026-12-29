@@ -120,7 +120,8 @@ cd .. && python3 build.py
 
 ## Notes
 
-- A robot may also touch the band between two corners. All robots may lie on one line, and several may share one point.
+- A robot may also lie on a straight part of the band, between two of its corners. All robots may lie on one line, and several
+  may share one point.
 - For robots anywhere in the disk and every norm, the conjecture was known before for up to 4 robots and for 929 or more. The
   number 929 is our calculation with the method of the 2024 paper, explained in Section 7 of our paper.
 - The programs that searched for the certificates are not included. The proof does not depend on them.
