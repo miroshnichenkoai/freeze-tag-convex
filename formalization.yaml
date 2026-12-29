@@ -3,9 +3,10 @@ version: "v0.4"
 project:
   name: "freeze-tag-convex"
   description: >-
-    The convex case of a conjecture of Bonichon, Casteigts, Gavoille and Hanusse on the freeze-tag problem. In every
-    normed plane, any finite number of sleeping robots in convex position in the closed unit disk can be woken from
-    the centre by time 1 + Lambda, and this is the least time that is enough for every such placement.
+    A conjecture of Bonichon, Casteigts, Gavoille and Hanusse on the freeze-tag problem, proved for robots in convex
+    position. One robot is awake at the centre of the closed unit disk. In every norm on the plane, any finite number of
+    sleeping robots in convex position in the disk can be awake by time 1 + Lambda, and this is the least time that is
+    enough for every such placement.
   authors:
     - "Artem Miroshnichenko"
   responsible_maintainers:
@@ -20,7 +21,7 @@ sources:
     location: "Conjecture 6 (the conjecture for every norm), Theorem 3 (four robots)"
     relationship: "independently-proves"
     note: >-
-      The conjecture is proved here only for robots in convex position. That four robots need the full time is
+      The conjecture is proved here only for robots in convex position. That four robots can need all of 1 + Lambda is
       Theorem 3 of the paper, proved again in Lean along the same argument.
     author_endorsement: "not-contacted"
   - title: "Four robots are the worst case: freeze-tag in convex position (this repository, paper/paper.pdf)"

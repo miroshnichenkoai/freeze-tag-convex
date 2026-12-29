@@ -1,15 +1,13 @@
 # What was checked
 
 The checks ran on 27 and 28 December 2026. The Lean checks ran on Linux (14 cores, 30 GB of memory) on commit `1049068`. The
-folder `lean/` has not changed since. The comparator ran for 8 hours 49 minutes, from 23:09 on 27 December to 07:58 on 28
-December UTC. It used the files that we had already built. If you do not trust them, run it in a fresh clone. We removed 1
-MB of style warnings from its report, nothing else.
+folder `lean/` has not changed since.
 
 | File | Check | Command |
 |---|---|---|
 | `build.txt` | The proof builds from an empty build folder | `lake build FreezeTag Challenge Solution` |
 | `axioms.txt` | Axioms behind the main theorem and its two halves | `lake env lean Axioms.lean` |
-| `comparator_report.json` | The proved statement is the one of `Challenge.lean`; Lean's kernel and nanoda accept the proof | `lake comparator --json`, see the main README |
+| `comparator_report.json` | The proved statement is the one of `Challenge.lean`, and Lean's kernel and nanoda accept the proof | `lake comparator --json`, see the main README |
 | `leanchecker.txt` | `leanchecker` replays each of the 1,022 files | `lake env leanchecker FreezeTag.ConvexPosition` and so on |
 | `certificates.txt` | The certificates for 10 to 16 robots, in whole numbers | `python3 check/certificates.py 10 11 12 13 14 15 16` |
 | `mutations.txt` | Damaged certificates are rejected | `python3 check/mutations.py 10 11 12 13 14 15 16` |
@@ -17,6 +15,10 @@ MB of style warnings from its report, nothing else.
 | `half_circle.txt` | The counterexample of Section 6 of the paper | `python3 check/half_circle.py` |
 | `statement.md` | GPT 6.3 Astra got only `Challenge.lean`, renamed, and said what it states. A new session compared this with the 2024 paper | |
 | `literature.csv` | The 62 papers in OpenAlex that cite ten key papers of the area | |
+
+The comparator ran for 8 hours 49 minutes, from 23:09 on 27 December to 07:58 on 28 December UTC. It used the files that we had
+already built. If you do not trust them, run it in a fresh clone. We removed 1 MB of style warnings from its report and nothing
+else.
 
 GPT 6.3 Astra also wrote the proof for ten or more robots, so its reading of the statement is not independent of the author
 of the proof.
@@ -42,21 +44,23 @@ We did not search Google Scholar.
 
 Claude Fable 5.2 reviewed the repository in several rounds, each by fresh readers that saw only the repository and the source
 papers. In rounds 1, 2, 5 and 6 one reader checked the mathematics and another one read the text for the first time. In rounds
-7 to 9 one reader did both.
+3, 4 and 7 to 9 one reader did both.
 
 - **Rounds 1 to 4, 27 December.** They found no error in the mathematics. Rounds 3 and 4 corrected a rounded sum, the
   statement of what was known for other norms, and the source of the number 900.
 - **What the reviews missed.** The file with the final theorem did not compile. The readers had read the Lean files but not
   built them. The build found it on 27 December. Two lines were corrected, and the statement did not change.
-- **Round 5, 28 December.** It found no error in the mathematics, but two missing credits. That four robots need the full time
-  was known for every norm, and pushing robots out to the circle was known for ordinary distance. Both are now credited.
+- **Round 5, 28 December.** It found no error in the mathematics, but two missing credits. It was already known that in every
+  norm four robots can need all of 1 + Λ, and pushing robots out to the circle was known for ordinary distance. Both are now credited.
 - **Round 6, 28 December.** It found no error in the mathematics, the statement or the credits. The ten papers of the search were
-  not named. The first-time reader asked for one step of a certificate in full, and Section 4 now has one.
-- **Round 7, 28 December.** It found no error in the mathematics. The abstract left out that norms related to the three known
-  ones by a linear map were covered before. The README did not say where the comparator comes from.
+  not named, and this file now names them. The first-time reader asked for one step of a certificate in full, and Section 4 now
+  has one.
+- **Round 7, 28 December.** It found no error in the mathematics, but two omissions. The abstract left out that norms related to
+  the three known ones by a linear map were covered before. The README did not say where the comparator comes from. Both are
+  corrected.
 - **Round 8, 28 December.** It found no error in our mathematics. The number 900 in the table of known results was wrong. We
   had taken it from the printed formula of Proposition 15 in the 2024 paper. The method of its proof, counted correctly,
-  gives 929. The README had left out that the build ran out of memory more than once.
+  gives 929. The README had left out that the build ran out of memory more than once. Both are corrected.
 - **Round 9, 28 December.** It checked the corrections of round 8 and the result of the comparator, and found no error. We
   made four sentences more exact afterwards.
 

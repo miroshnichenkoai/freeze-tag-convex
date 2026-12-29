@@ -1,14 +1,16 @@
-from math import cos, pi, sin, sqrt
+from math import cos, hypot, pi, sin, sqrt
 
+from matplotlib.axes import Axes
+from matplotlib.figure import Figure
 from matplotlib.patches import Circle
 
-from style import (BLUE, FAINT, GREEN, INK, ORANGE, PANEL, PURPLE, RED, RULE, SOFT, WHITE, GOLD, Spot, arrow, canvas, disk, dots,
-                   new_figure, panel, save, set_style, words)
+from style import (AWAKE, DEADLINE, FIRST, HELPER, INK, PANEL, RULE, SOFT, STARTING, WHITE, Spot, arrow, canvas, disk, dots,
+                   halo_words, new_figure, panel, save, set_style, words)
 from wake import Trip, quickest, trips
 
-WIDTH, HEIGHT = 1120, 640
-DEADLINE = 1 + 2 * sqrt(2)
-COLORS = (INK, ORANGE, BLUE, GREEN, PURPLE, RED, GOLD)
+WIDTH, HEIGHT = 1120, 490
+LIMIT = 1 + 2 * sqrt(2)
+BAR_START, BAR_UNIT = 124, 232
 
 
 def square() -> list[Spot]:
@@ -22,53 +24,63 @@ def oval() -> list[Spot]:
 
 def colors(route: list[Trip]) -> dict[int, str]:
     movers = list(dict.fromkeys(trip.driver for trip in sorted(route, key=lambda t: t.leaves)))
-    return {mover: COLORS[k] if k < len(COLORS) else SOFT for k, mover in enumerate(movers)}
+    return {mover: (FIRST, STARTING, HELPER)[min(k, 2)] for k, mover in enumerate(movers)}
 
 
-def draw_side(fig, left: float, spots: list[Spot], title: str, note: str) -> list[Trip]:
+def beside(spot: Spot, step: float) -> Spot:
+    scale = 1 + step / hypot(*spot)
+    return spot[0] * scale, spot[1] * scale
+
+
+def draw_side(fig: Figure, center: Spot, spots: list[Spot], title: str, note: str) -> list[Trip]:
     page = fig.axes[0]
-    words(page, (left + 20, 34), title, 16, INK, "bold", "left")
-    words(page, (left + 20, 64), note, 12.5, SOFT, "normal", "left")
-    ax = disk(fig, (left / WIDTH + 0.02, 1 - 468 / HEIGHT, 0.45, 394 / HEIGHT), 1.12)
+    words(page, (center[0] - 260, 22), title, 15, INK, "bold", "left")
+    words(page, (center[0] - 260, 47), note, 12.5, SOFT, "normal", "left")
+    ax = disk(fig, center, 148, 1.12)
     ax.add_patch(Circle((0, 0), 1, facecolor=PANEL, edgecolor=RULE, linewidth=1.6, zorder=0))
     tree, _ = quickest(spots)
     route = trips(spots, tree, (0.0, 0.0), 0.0, 0)
     tint = colors(route)
     for trip in route:
         arrow(ax, trip.start, trip.end, tint[trip.driver], 2.2, 6)
+        halo_words(ax, beside(trip.end, 0.175), f"{trip.arrives:.2f}", 11.5, INK, PANEL)
     dots(ax, spots, 74, WHITE, INK)
     dots(ax, [(0.0, 0.0)], 110, INK, INK)
-    for trip in route:
-        x, y = trip.end
-        scale = 1.13 if len(spots) == 4 else 1.15
-        words(ax, (x * scale, y * scale), f"{trip.arrives:.2f}", 11.5 if len(spots) == 4 else 10, INK, "bold", "center")
     return route
 
 
-def draw_clock(page, top: float, label: str, route: list[Trip]) -> None:
+def draw_key(page: Axes, left: float, top: float) -> None:
+    rows = ((FIRST, "central robot"), (STARTING, "first one it wakes"), (HELPER, "robots that cross\nthe disk"))
+    for k, (color, name) in enumerate(rows):
+        y = top + 30 * k + (9 if "\n" in name else 0)
+        page.plot([left, left + 26], [top + 30 * k] * 2, color=color, linewidth=3, solid_capstyle="butt", zorder=3)
+        words(page, (left + 36, y), name, 12.5, INK, "normal", "left")
+
+
+def draw_clock(page: Axes, top: float, label: str, route: list[Trip]) -> None:
     def at(time: float) -> float:
-        return 190 + time * 212
-    words(page, (30, top), label, 13, INK, "bold", "left")
-    page.plot([at(0), at(DEADLINE)], [top, top], color=RULE, linewidth=9, solid_capstyle="round", zorder=2)
+        return BAR_START + time * BAR_UNIT
+    words(page, (34, top), label, 12.5, INK, "bold", "left")
     times = sorted(trip.arrives for trip in route)
-    page.plot([at(0), at(times[-1])], [top, top], color=GREEN, linewidth=9, solid_capstyle="round", zorder=3)
+    page.plot([at(0), at(LIMIT)], [top, top], color=RULE, linewidth=9, solid_capstyle="butt", zorder=2)
+    page.plot([at(0), at(times[-1])], [top, top], color=AWAKE, linewidth=9, solid_capstyle="butt", zorder=3)
     page.scatter([at(t) for t in times], [top] * len(times), s=26, color=WHITE, edgecolors=INK, linewidths=1.2, zorder=5)
-    words(page, (at(times[-1]) - 6, top + 24), f"all awake at {times[-1]:.2f}", 12, GREEN, "bold", "right")
+    words(page, (at(times[-1]) - 8, top + 20), f"all awake at {times[-1]:.2f}", 12.5, AWAKE, "bold", "right")
 
 
 def draw() -> None:
     set_style()
     fig = new_figure(WIDTH, HEIGHT)
     page = canvas(fig, WIDTH, HEIGHT)
-    four = draw_side(fig, 0, square(), "Four robots", "corners of a square on the circle")
-    many = draw_side(fig, 560, oval(), "Sixteen robots in convex position", "each one touches the rubber band around them")
-    panel(page, (20, 478, 1080, 150), WHITE, RULE, 1.4)
-    draw_clock(page, 508, "4 robots", four)
-    draw_clock(page, 566, "16 robots", many)
-    limit = 190 + DEADLINE * 212
-    page.plot([limit, limit], [490, 594], color=RED, linewidth=2, linestyle=(0, (4, 3)), zorder=4)
-    words(page, (limit - 8, 611), "deadline 1 + 2√2 ≈ 3.83", 12.5, RED, "bold", "right")
-    page.plot([560, 560], [20, 460], color=FAINT, linewidth=1, zorder=0)
+    four = draw_side(fig, (280, 220), square(), "Four sleeping robots", "corners of a square on the circle")
+    many = draw_side(fig, (840, 220), oval(), "Sixteen sleeping robots", "in convex position, each one touches the band")
+    draw_key(page, 476, 186)
+    panel(page, (20, 388, 1080, 96), WHITE, RULE, 1.4)
+    draw_clock(page, 408, "4 robots", four)
+    draw_clock(page, 450, "16 robots", many)
+    limit = BAR_START + LIMIT * BAR_UNIT
+    page.plot([limit, limit], [396, 476], color=DEADLINE, linewidth=2, linestyle=(0, (4, 3)), zorder=4)
+    words(page, (limit - 8, 470), "deadline 1 + 2√2 ≈ 3.83", 12.5, DEADLINE, "bold", "right")
     save(fig, "figure1.png")
 
 

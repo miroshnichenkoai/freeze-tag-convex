@@ -7,7 +7,7 @@ authors:
     given-names: Artem
 repository-code: "https://github.com/miroshnichenkoai/freeze-tag-convex"
 license: MIT
-date-released: "2026-12-28"
+date-released: "2026-12-29"
 keywords:
   - freeze-tag problem
   - swarm robotics
@@ -15,11 +15,12 @@ keywords:
   - makespan
   - Lean 4
 abstract: >-
-  One robot is awake at the centre of the unit disk of a norm on the plane, the others are asleep. A robot wakes
-  another by driving to it. If the sleeping robots are in convex position, all of them can be awake by time
-  1 + Lambda, in every norm and for every number of robots, where Lambda is half the longest perimeter of a
-  parallelogram inside the disk. This is the convex case of a conjecture of Bonichon, Casteigts, Gavoille and
-  Hanusse. The time cannot be improved, as four robots show. The theorem is proved in Lean 4 with Mathlib.
+  One robot is awake at the centre of the unit disk of a norm on the plane, and the others sleep somewhere in the disk.
+  A robot wakes another by driving to it at speed 1, and from then on both can drive. In every norm, any number of
+  sleeping robots in convex position can be awake by time 1 + Lambda, where Lambda is half of the longest perimeter of
+  a parallelogram inside the disk, measured in the same norm. This proves a conjecture of Bonichon, Casteigts, Gavoille
+  and Hanusse for robots in convex position. The time cannot be improved, as four robots show. The theorem is proved in
+  Lean 4 with Mathlib.
 references:
   - type: conference-paper
     title: "Freeze-Tag in L1 Has Wake-Up Time Five with Linear Complexity"

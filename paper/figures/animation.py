@@ -6,12 +6,13 @@ from matplotlib.colors import to_rgb
 from matplotlib.patches import Circle
 from PIL import Image
 
-from figure1 import COLORS, DEADLINE, colors, oval, square
-from style import FAINT, GREEN, INK, PANEL, RED, RULE, SOFT, WHITE, Spot, canvas, disk, new_figure, set_style, words
+from figure1 import LIMIT, colors, oval, square
+from style import (AWAKE, DEADLINE, FAINT, FIRST, HELPER, INK, PANEL, RULE, SOFT, STARTING, WHITE, Spot, canvas, disk, new_figure,
+                   set_style, words)
 from wake import Trip, quickest, trips
 
-WIDTH, HEIGHT, SCREEN = 920, 500, 100
-STEPS, STEP_MS, HOLD_MS = 96, 60, 2600
+WIDTH, HEIGHT, SCREEN = 920, 540, 100
+STEPS, STEP_MS, START_MS, HOLD_MS = 96, 60, 1000, 2600
 OUTPUT = Path(__file__).resolve().parents[2] / "assets" / "freeze-tag.gif"
 
 
@@ -40,46 +41,49 @@ def draw_robots(ax: Axes, spots: list[Spot], route: list[Trip], now: float) -> N
     tint = colors(route)
     ax.add_patch(Circle((0, 0), 1, facecolor=PANEL, edgecolor=RULE, linewidth=1.6, zorder=0))
     awake = {trip.wakes for trip in route if trip.arrives <= now}
-    fills = [FAINT if robot in awake else WHITE for robot in range(1, len(spots) + 1)]
-    ax.scatter([s[0] for s in spots], [s[1] for s in spots], s=80, color=fills, edgecolors=FAINT, linewidths=1.8, zorder=3)
+    asleep = [spot for robot, spot in enumerate(spots, start=1) if robot not in awake]
+    left = [spot for robot, spot in enumerate(spots, start=1) if robot in awake]
+    ax.scatter([s[0] for s in asleep], [s[1] for s in asleep], s=80, color=WHITE, edgecolors=INK, linewidths=1.6, zorder=3)
+    ax.scatter([s[0] for s in left], [s[1] for s in left], s=80, color=FAINT, edgecolors=FAINT, linewidths=1.6, zorder=3)
     for trip in route:
         if trip.leaves <= now:
             here = between(trip, now)
             ax.plot([trip.start[0], here[0]], [trip.start[1], here[1]], color=tint[trip.driver], linewidth=2.2, solid_capstyle="round", zorder=2)
     for robot, here in places(route, now).items():
-        ax.scatter(*here, s=95, color=tint.get(robot, SOFT), edgecolors=WHITE, linewidths=1.4, zorder=5)
+        ax.scatter(*here, s=95, color=tint.get(robot, AWAKE), edgecolors=WHITE, linewidths=1.4, zorder=5)
 
 
 def draw_bar(page: Axes, left: float, route: list[Trip], now: float) -> None:
     def at(time: float) -> float:
-        return left + time * 372 / DEADLINE
+        return left + time * 372 / LIMIT
     end = max(trip.arrives for trip in route)
     awake = sum(trip.arrives <= now + 1e-9 for trip in route)
-    page.plot([at(0), at(DEADLINE)], [432, 432], color=RULE, linewidth=7, solid_capstyle="round", zorder=2)
-    page.plot([at(0), at(min(now, end))], [432, 432], color=GREEN, linewidth=7, solid_capstyle="round", zorder=3)
-    page.plot([at(DEADLINE)] * 2, [421, 443], color=RED, linewidth=2, zorder=4)
+    page.plot([at(0), at(LIMIT)], [448, 448], color=RULE, linewidth=7, solid_capstyle="butt", zorder=2)
+    page.plot([at(0), at(min(now, end))], [448, 448], color=AWAKE, linewidth=7, solid_capstyle="butt", zorder=3)
+    page.plot([at(LIMIT)] * 2, [437, 459], color=DEADLINE, linewidth=2, zorder=4)
     done = awake == len(route)
-    words(page, (left - 4, 458), f"all awake at {end:.2f}" if done else f"{awake} of {len(route)} woken", 11.5, GREEN if done else INK, "bold", "left")
-    words(page, (left + 376, 458), "deadline 3.83", 11.5, RED, "bold", "right")
+    words(page, (left, 474), f"all awake at {end:.2f}" if done else f"{awake} of {len(route)} woken", 11.5, AWAKE if done else INK, "bold", "left")
+    words(page, (left + 372, 474), "deadline 3.83", 11.5, DEADLINE, "bold", "right")
 
 
-def draw_frame(sides: list[tuple[str, list[Spot], list[Trip]]], now: float) -> Image.Image:
+def draw_frame(sides: list[tuple[str, str, list[Spot], list[Trip]]], now: float) -> Image.Image:
     fig = new_figure(WIDTH, HEIGHT)
     fig.set_dpi(SCREEN)
     page = canvas(fig, WIDTH, HEIGHT)
-    for k, (title, spots, route) in enumerate(sides):
+    for k, (title, note, spots, route) in enumerate(sides):
         left = 44 + 460 * k
-        words(page, (left - 4, 24), title, 14, INK, "bold", "left")
-        ax = disk(fig, ((left + 6) / WIDTH, 1 - 414 / HEIGHT, 360 / WIDTH, 368 / HEIGHT), 1.08)
+        words(page, (left, 22), title, 14, INK, "bold", "left")
+        words(page, (left, 46), note, 11.5, SOFT, "normal", "left")
+        ax = disk(fig, (left + 186, 246), 170, 1.08)
         draw_robots(ax, spots, route, now)
         draw_bar(page, left, route, now)
-    words(page, (40, 485), "The first robot starts at the centre. Every robot that is reached wakes up and can drive, all at speed 1.", 10.5, SOFT, "normal", "left")
+    words(page, (44, 513), "Every robot that is reached wakes up and can drive too. All drive at speed 1.\nWhite: asleep. Green: awake and waiting. Grey: woken and gone to help.", 11.5, SOFT, "normal", "left")
     fig.canvas.draw()
     return Image.fromarray(np.asarray(fig.canvas.buffer_rgba())[..., :3])
 
 
 def gif_palette() -> Image.Image:
-    inks = [to_rgb(color) for color in dict.fromkeys((*COLORS, SOFT, RED, GREEN))]
+    inks = [to_rgb(color) for color in dict.fromkeys((FIRST, STARTING, HELPER, SOFT, DEADLINE, AWAKE))]
     faded = [tuple(1 - (1 - part) * step / 16 for part in ink) for ink in inks for step in range(17)]
     plain = [to_rgb(color) for color in (PANEL, RULE, FAINT)]
     flat = [round(255 * part) for color in (*faded, *plain) for part in color]
@@ -90,11 +94,11 @@ def gif_palette() -> Image.Image:
 
 def main() -> None:
     set_style()
-    sides = [("Four robots, corners of a square", square(), route_of(square())),
-             ("Sixteen robots in convex position", oval(), route_of(oval()))]
+    sides = [("Four robots need 3.83", "corners of a square on the circle", square(), route_of(square())),
+             ("Sixteen robots are awake at 2.63", "in convex position", oval(), route_of(oval()))]
     palette = gif_palette()
-    frames = [draw_frame(sides, step * DEADLINE / STEPS).quantize(palette=palette, dither=Image.Dither.NONE) for step in range(STEPS + 1)]
-    frames[0].save(OUTPUT, save_all=True, append_images=frames[1:], duration=[STEP_MS] * STEPS + [HOLD_MS], loop=0, optimize=True)
+    frames = [draw_frame(sides, step * LIMIT / STEPS).quantize(palette=palette, dither=Image.Dither.NONE) for step in range(STEPS + 1)]
+    frames[0].save(OUTPUT, save_all=True, append_images=frames[1:], duration=[START_MS] + [STEP_MS] * (STEPS - 1) + [HOLD_MS], loop=0, optimize=True)
 
 
 if __name__ == "__main__":

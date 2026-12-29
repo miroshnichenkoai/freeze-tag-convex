@@ -5,6 +5,7 @@ from matplotlib.axes import Axes
 from matplotlib.backends.backend_agg import FigureCanvasAgg
 from matplotlib.figure import Figure
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Polygon
+from matplotlib.patheffects import withStroke
 
 HERE = Path(__file__).parent
 DPI = 160
@@ -14,12 +15,13 @@ SOFT = "#5b6b75"
 RULE = "#c9d2d7"
 PANEL = "#f4f6f7"
 WHITE = "#ffffff"
-BLUE = "#257de0"
-ORANGE = "#f47230"
-GREEN = "#0a8a1e"
-RED = "#c92f30"
-PURPLE = "#8e44ad"
-GOLD = "#b87700"
+FIRST = INK
+STARTING = "#f47230"
+HELPER = "#257de0"
+AWAKE = "#0a8a1e"
+DEADLINE = "#c92f30"
+PERIMETER = "#b87700"
+PUSH = "#8e44ad"
 FAINT = "#b9c5cb"
 
 Spot = tuple[float, float]
@@ -46,9 +48,11 @@ def canvas(fig: Figure, width: float, height: float) -> Axes:
     return ax
 
 
-def disk(fig: Figure, bounds: Bounds, reach: float) -> Axes:
+def disk(fig: Figure, center: Spot, radius: float, reach: float) -> Axes:
+    width, height = (100 * side for side in fig.get_size_inches())
+    half = radius * reach
+    bounds = ((center[0] - half) / width, 1 - (center[1] + half) / height, 2 * half / width, 2 * half / height)
     ax = fig.add_axes(bounds, xlim=(-reach, reach), ylim=(-reach, reach))
-    ax.set_aspect("equal")
     ax.set_axis_off()
     return ax
 
@@ -62,6 +66,11 @@ def panel(ax: Axes, bounds: Bounds, fill: str, edge: str, width: float) -> None:
 def words(ax: Axes, at: Spot, value: str, size: float, color: str, weight: str, align: str) -> None:
     ax.text(at[0], at[1], value, fontsize=size, color=color, fontweight=weight, ha=align, va="center", linespacing=1.28,
             zorder=8)
+
+
+def halo_words(ax: Axes, at: Spot, value: str, size: float, color: str, halo: str) -> None:
+    ax.text(at[0], at[1], value, fontsize=size, color=color, fontweight="bold", ha="center", va="center", zorder=8,
+            path_effects=[withStroke(linewidth=3.5, foreground=halo)])
 
 
 def arrow(ax: Axes, start: Spot, end: Spot, color: str, width: float, trim: float) -> None:
